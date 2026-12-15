@@ -32,7 +32,7 @@ namespace VodManageSystem.Models.Dao
         /// Gets the total page of singarea table.
         /// </summary>
         /// <returns>The total page of IQueryable<Singarea>.</returns>
-        private int[] GetTotalRecordsAndPages(IQueryable<Singarea> totalSingAreas, int pageSize)    // by condition
+        private static int[] GetTotalRecordsAndPages(IQueryable<Singarea> totalSingAreas, int pageSize)    // by condition
         {
             int[] result = new int[2] { 0, 0 };
 
@@ -57,7 +57,7 @@ namespace VodManageSystem.Models.Dao
             return result;
         }
 
-        private void UpdateStateOfRequest(StateOfRequest mState, Singarea firstSingarea, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
+        private void UpdateStateOfRequest(StateOfRequest mState, Singarea? firstSingarea, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
         {
             mState.CurrentPageNo = pageNo;
             mState.PageSize = pageSize;
@@ -132,7 +132,7 @@ namespace VodManageSystem.Models.Dao
             if (pageSize <= 0)
             {
                 Console.WriteLine("pageSize cannot be less than 0.");
-                return new List<Singarea>();
+                return [];
             }
 
             mState.CurrentPageNo = -100; // present to all Singareas
@@ -151,13 +151,13 @@ namespace VodManageSystem.Models.Dao
             if (pageSize <= 0)
             {
                 Console.WriteLine("pageSize cannot be less than 0.");
-                return new List<Singarea>();
+                return [];
             }
 
-            IQueryable<Singarea> totalSingareas = GetAllSingareasIQueryable(mState);
+            IQueryable<Singarea>? totalSingareas = GetAllSingareasIQueryable(mState);
             if (totalSingareas == null)
             {
-                return new List<Singarea>();
+                return [];
             }
 
             int[] returnNumbers = GetTotalRecordsAndPages(totalSingareas, pageSize);
@@ -229,24 +229,24 @@ namespace VodManageSystem.Models.Dao
         {
             if ( (mState == null) || (singarea == null) )
             {
-                return new List<Singarea>();
+                return [];
             }
             int pageSize = mState.PageSize;
             if (pageSize <= 0)
             {
                 Console.WriteLine("pageSize cannot be less than 0.");
-                return new List<Singarea>();
+                return [];
             }
 
-            IQueryable<Singarea> totalSingareas = GetAllSingareasIQueryable(mState);
+            IQueryable<Singarea>? totalSingareas = GetAllSingareasIQueryable(mState);
             if (totalSingareas == null)
             {
-                return new List<Singarea>();
+                return [];
             }
 
-            List<Singarea> singareas = null;
-            Singarea singareaWithIndex = null;
-            IQueryable<Singarea> singareasTempList = null;
+            List<Singarea>? singareas = null;
+            Singarea? singareaWithIndex = null;
+            IQueryable<Singarea>? singareasTempList = null;
 
             string orderByParam = mState.OrderBy.Trim();
             if (id >= 0)
@@ -275,7 +275,7 @@ namespace VodManageSystem.Models.Dao
                 else
                 {
                     // not inside range of roder by then return empty lsit
-                    return new List<Singarea>(); 
+                    return []; 
                 }
             }
 
@@ -294,7 +294,7 @@ namespace VodManageSystem.Models.Dao
                     // Singarea Table is empty
                     UpdateStateOfRequest(mState, singareaWithIndex, mState.CurrentPageNo, pageSize, 0, 0, true);
                     // return empty list
-                    return new List<Singarea>();
+                    return [];
                 }
                 else
                 {
@@ -302,7 +302,7 @@ namespace VodManageSystem.Models.Dao
                     singareaWithIndex = totalSingareas.LastOrDefault();
                     if (singareaWithIndex == null) {
                         // return empty list
-                        return new List<Singarea>();
+                        return [];
                     }
                 }
             }
@@ -356,25 +356,13 @@ namespace VodManageSystem.Models.Dao
         }
 
         /// <summary>
-        /// Finds the one singarea by singarea no.
-        /// </summary>
-        /// <returns>The one singarea by singarea no.</returns>
-        /// <param name="area_no">Singarea no.</param>
-        public async Task<Singarea> FindOneSingareaByAreaNo(string area_no)
-        {
-            Singarea singarea = await _context.Singarea.Where(x=>x.AreaNo == area_no).SingleOrDefaultAsync();
-
-            return singarea;
-        }
-
-        /// <summary>
         /// Finds the one singarea by identifier.
         /// </summary>
         /// <returns>The one singarea by identifier (Singarea.Id).</returns>
         /// <param name="id">the id of the singarea.</param>
-        public async Task<Singarea> FindOneSingareaById(int id)
+        public async Task<Singarea?> FindOneSingareaById(int id)
         {
-            Singarea singarea = await _context.Singarea.Where(x=>x.Id == id).SingleOrDefaultAsync();
+            Singarea? singarea = await _context.Singarea.Where(x => x.Id == id).SingleOrDefaultAsync();
 
             return singarea;
         }
@@ -393,20 +381,7 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SingareaIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(singarea.AreaNo))
-            {
-                // the singarea no that input by user is empty
-                result = ErrorCodeModel.SingareaNoIsEmpty;
-                return result;
-            }
-            Singarea oldSingarea = await FindOneSingareaByAreaNo(singarea.AreaNo);
-            if (oldSingarea != null)
-            {
-                // singarea no is duplicate
-                result = ErrorCodeModel.SingareaNoDuplicate;
-                return result;
-            }
-
+            singarea.AreaNo ??= "";
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -449,24 +424,8 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SingareaIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(singarea.AreaNo))
-            {
-                // the singarea no that input by user is empty
-                result = ErrorCodeModel.SingareaNoIsEmpty;
-                return result;
-            }
-            Singarea newSingarea = await FindOneSingareaByAreaNo(singarea.AreaNo);
-            if (newSingarea != null)
-            {
-                if (newSingarea.Id != id)
-                {
-                    // singarea no is duplicate
-                    result = ErrorCodeModel.SingareaNoDuplicate;
-                    return result;
-                }
-            }
-
-            Singarea orgSingarea = await FindOneSingareaById(id);
+            singarea.AreaNo ??= "";
+            Singarea? orgSingarea = await FindOneSingareaById(id);
             if (orgSingarea == null)
             {
                 // the original singarea does not exist any more
@@ -480,21 +439,19 @@ namespace VodManageSystem.Models.Dao
                 // check if entry state changed
                 if ( (_context.Entry(orgSingarea).State) == EntityState.Modified)
                 {
-                    using (var dbTransaction = _context.Database.BeginTransaction())
+                    using var dbTransaction = _context.Database.BeginTransaction();
+                    try
                     {
-                        try
-                        {
-                            await _context.SaveChangesAsync();
-                            dbTransaction.Commit();
-                            result = ErrorCodeModel.Succeeded; // succeeded to update
-                        }
-                        catch (DbUpdateException ex)
-                        {
-                            string msg = ex.ToString();
-                            Console.WriteLine("Failed to update singarea table: \n" + msg);
-                            dbTransaction.Rollback();
-                            result = ErrorCodeModel.DatabaseError;
-                        }
+                        await _context.SaveChangesAsync();
+                        dbTransaction.Commit();
+                        result = ErrorCodeModel.Succeeded; // succeeded to update
+                    }
+                    catch (DbUpdateException ex)
+                    {
+                        string msg = ex.ToString();
+                        Console.WriteLine("Failed to update singarea table: \n" + msg);
+                        dbTransaction.Rollback();
+                        result = ErrorCodeModel.DatabaseError;
                     }
                 }
                 else
@@ -503,51 +460,6 @@ namespace VodManageSystem.Models.Dao
                 }
             }
            
-            return result;
-        }
-
-        /// <summary>
-        /// Deletes the one singarea by singarea no.
-        /// </summary>
-        /// <returns>Return the error code.</returns>
-        /// <param name="area_no">Singarea no.</param>
-        public async Task<int> DeleteOneSingareaByAreaNo(string area_no)
-        {
-            int result = ErrorCodeModel.ErrorBecauseBugs;
-            if (string.IsNullOrEmpty(area_no))
-            {
-                // its a bug, the original singarea no is empty
-                result = ErrorCodeModel.OriginalSingareaNoIsEmpty;
-                return result;
-            }
-
-            Singarea orgSingarea = await FindOneSingareaByAreaNo(area_no);
-            if (orgSingarea == null)
-            {
-                // the original singarea does not exist any more
-                result = ErrorCodeModel.OriginalSingareaNotExist;
-            }
-            else
-            {
-                using (var dbTransaction = _context.Database.BeginTransaction())
-                {
-                    try
-                    {
-                        _context.Singarea.Remove(orgSingarea);
-                        await _context.SaveChangesAsync();
-                        dbTransaction.Commit();
-                        result = ErrorCodeModel.Succeeded; // succeeded to update
-                    }
-                    catch (DbUpdateException ex)
-                    {
-                        string msg = ex.ToString();
-                        Console.WriteLine("Failed to delete one singarea. Please see log file.\n" + msg);
-                        dbTransaction.Rollback();
-                        result = ErrorCodeModel.DatabaseError;
-                    }
-                }
-            }
-
             return result;
         }
 
@@ -566,7 +478,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Singarea orgSingarea = await FindOneSingareaById(id);
+            Singarea? orgSingarea = await FindOneSingareaById(id);
             if (orgSingarea == null)
             {
                 // the original singarea does not exist any more
@@ -574,22 +486,20 @@ namespace VodManageSystem.Models.Dao
             }
             else
             {
-                using (var dbTransaction = _context.Database.BeginTransaction())
+                using var dbTransaction = _context.Database.BeginTransaction();
+                try
                 {
-                    try
-                    {
-                        _context.Singarea.Remove(orgSingarea);
-                        await _context.SaveChangesAsync();
-                        dbTransaction.Commit();
-                        result = ErrorCodeModel.Succeeded; // succeeded to update
-                    }
-                    catch (DbUpdateException ex)
-                    {
-                        string msg = ex.ToString();
-                        Console.WriteLine("Failed to delete one singarea. Please see log file.\n" + msg);
-                        dbTransaction.Rollback();
-                        result = ErrorCodeModel.DatabaseError;
-                    }
+                    _context.Singarea.Remove(orgSingarea);
+                    await _context.SaveChangesAsync();
+                    dbTransaction.Commit();
+                    result = ErrorCodeModel.Succeeded; // succeeded to update
+                }
+                catch (DbUpdateException ex)
+                {
+                    string msg = ex.ToString();
+                    Console.WriteLine("Failed to delete one singarea. Please see log file.\n" + msg);
+                    dbTransaction.Rollback();
+                    result = ErrorCodeModel.DatabaseError;
                 }
             }
 

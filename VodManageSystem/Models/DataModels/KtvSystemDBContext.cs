@@ -353,8 +353,7 @@ namespace VodManageSystem.Models.DataModels
                 entity.ToTable("singarea");
 
                 entity.HasIndex(e => e.AreaNo)
-                    .HasName("area_no_UNIQUE")
-                    .IsUnique();
+                    .HasDatabaseName("area_no_INDEX");
 
                 entity.Property(e => e.Id)
                     .HasColumnName("id")

@@ -147,7 +147,7 @@ namespace VodManageSystem.Models
                     errorMsg = "The object of Singarea was null.";
                     break;
                 case SingareaNoIsEmpty:
-                    errorMsg = "Singarea No. was empty or noll.";
+                    errorMsg = "Singarea No. was empty or null.";
                     break;
                 case SingareaNoNotFound:
                     errorMsg = "Singarea No. was found.";
