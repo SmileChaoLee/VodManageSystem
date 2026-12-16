@@ -999,7 +999,7 @@ namespace VodManageSystem.Models.Dao
         /// </summary>
         /// <returns>Return the error code.</returns>
         /// <param name="song">Song.</param>
-        public async Task<int> AddOneSongToTable(Song song)
+        public async Task<int> AddOneSongToTable(Song? song)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (song == null)
@@ -1008,20 +1008,6 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SongIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(song.SongNo))
-            {
-                // the song no that input by user is empty
-                result = ErrorCodeModel.SongNoIsEmpty;
-                return result;
-            }
-            Song oldSong = await FindOneSongBySongNo(song.SongNo);
-            if (oldSong != null)
-            {
-                // song_no is duplicate
-                result = ErrorCodeModel.SongNoDuplicate;
-                return result;
-            }
-
             // verifying the validation for song data
             int validCode = await VerifySong(song);
             if (validCode != ErrorCodeModel.Succeeded)
@@ -1030,7 +1016,7 @@ namespace VodManageSystem.Models.Dao
                 result = validCode;
                 return result;
             }
-
+            song.SongNo = (song.SongNo ?? "").Trim();
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -1093,7 +1079,7 @@ namespace VodManageSystem.Models.Dao
         /// <returns>Return the error code</returns>
         /// <param name="id">Identifier.</param>
         /// <param name="song">Song.</param>
-        public async Task<int> UpdateOneSongById(int id, Song song)
+        public async Task<int> UpdateOneSongById(int id, Song? song)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (id == 0)
@@ -1108,23 +1094,7 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SongIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(song.SongNo))
-            {
-                // the song no that input by user is empty
-                result = ErrorCodeModel.SongNoIsEmpty;
-                return result;
-            }
-            Song newSong = await FindOneSongBySongNo(song.SongNo);
-            if (newSong != null)
-            {
-                if (newSong.Id != id)
-                {
-                    // song no is duplicate
-                    result = ErrorCodeModel.SongNoDuplicate;
-                    return result;
-                }
-            }
-
+            song.SongNo = (song.SongNo ?? "").Trim();
             Song orgSong = await FindOneSongById(id);
             if (orgSong == null)
             {
@@ -1148,21 +1118,19 @@ namespace VodManageSystem.Models.Dao
                 // check if entry state changed
                 if ( (_context.Entry(orgSong).State) == EntityState.Modified)
                 {
-                    using (var dbTransaction = _context.Database.BeginTransaction())
+                    using var dbTransaction = _context.Database.BeginTransaction();
+                    try
                     {
-                        try 
-                        {
-                            await _context.SaveChangesAsync();
-                            dbTransaction.Commit();
-                            result = ErrorCodeModel.Succeeded; // succeeded to update
-                        }
-                        catch (DbUpdateException ex)
-                        {
-                            string msg = ex.ToString();
-                            Console.WriteLine("Failed to update song table: \n" + msg);
-                            dbTransaction.Rollback();
-                            result = ErrorCodeModel.DatabaseError;
-                        }
+                        await _context.SaveChangesAsync();
+                        dbTransaction.Commit();
+                        result = ErrorCodeModel.Succeeded; // succeeded to update
+                    }
+                    catch (DbUpdateException ex)
+                    {
+                        string msg = ex.ToString();
+                        Console.WriteLine("Failed to update song table: \n" + msg);
+                        dbTransaction.Rollback();
+                        result = ErrorCodeModel.DatabaseError;
                     }
                 }
                 else
