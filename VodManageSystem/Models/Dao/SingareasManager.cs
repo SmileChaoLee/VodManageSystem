@@ -372,7 +372,7 @@ namespace VodManageSystem.Models.Dao
         /// </summary>
         /// <returns>Return the error code.</returns>
         /// <param name="singarea">Singarea.</param>
-        public async Task<int> AddOneSingareaToTable(Singarea singarea)
+        public async Task<int> AddOneSingareaToTable(Singarea? singarea)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (singarea == null)
@@ -409,7 +409,7 @@ namespace VodManageSystem.Models.Dao
         /// <returns>Return the error code</returns>
         /// <param name="id">Identifier.</param>
         /// <param name="singarea">Singarea.</param>
-        public async Task<int> UpdateOneSingareaById(int id, Singarea singarea)
+        public async Task<int> UpdateOneSingareaById(int id, Singarea? singarea)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (id == 0)

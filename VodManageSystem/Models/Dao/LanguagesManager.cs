@@ -384,7 +384,7 @@ namespace VodManageSystem.Models.Dao
         /// </summary>
         /// <returns>Return the error code.</returns>
         /// <param name="language">Language.</param>
-        public async Task<int> AddOneLanguageToTable(Language language)
+        public async Task<int> AddOneLanguageToTable(Language? language)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (language == null)
@@ -393,20 +393,7 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.LanguageIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(language.LangNo))
-            {
-                // the language no that input by user is empty
-                result = ErrorCodeModel.LanguageNoIsEmpty;
-                return result;
-            }
-            Language oldLanguage = await FindOneLanguageByLangNo(language.LangNo);
-            if (oldLanguage != null)
-            {
-                // language no is duplicate
-                result = ErrorCodeModel.LanguageNoDuplicate;
-                return result;
-            }
-
+            language.LangNo ??= "";
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -434,7 +421,7 @@ namespace VodManageSystem.Models.Dao
         /// <returns>Return the error code</returns>
         /// <param name="id">Identifier.</param>
         /// <param name="language">Language.</param>
-        public async Task<int> UpdateOneLanguageById(int id, Language language)
+        public async Task<int> UpdateOneLanguageById(int id, Language? language)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (id == 0)
@@ -449,24 +436,8 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.LanguageIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(language.LangNo))
-            {
-                // the language no that input by user is empty
-                result = ErrorCodeModel.LanguageNoIsEmpty;
-                return result;
-            }
-            Language newLanguage = await FindOneLanguageByLangNo(language.LangNo);
-            if (newLanguage != null)
-            {
-                if (newLanguage.Id != id)
-                {
-                    // language no is duplicate
-                    result = ErrorCodeModel.LanguageNoDuplicate;
-                    return result;
-                }
-            }
-
-            Language orgLanguage = await FindOneLanguageById(id);
+            language.LangNo ??= "";
+            Language? orgLanguage = await FindOneLanguageById(id);
             if (orgLanguage == null)
             {
                 // the original language does not exist any more

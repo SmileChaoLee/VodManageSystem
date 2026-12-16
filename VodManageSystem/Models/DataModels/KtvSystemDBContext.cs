@@ -302,8 +302,7 @@ namespace VodManageSystem.Models.DataModels
                 entity.ToTable("language");
 
                 entity.HasIndex(e => e.LangNo)
-                    .HasName("lang_no_UNIQUE")
-                    .IsUnique();
+                    .HasDatabaseName("lang_no_INDEX");                    
 
                 entity.Property(e => e.Id)
                     .HasColumnName("id")
@@ -377,11 +376,10 @@ namespace VodManageSystem.Models.DataModels
                 entity.ToTable("singer");
 
                 entity.HasIndex(e => e.AreaId)
-                    .HasName("SingerAreaFKey_idx");
+                    .HasDatabaseName("SingerAreaFKey_idx");
 
                 entity.HasIndex(e => e.SingNo)
-                    .HasName("sing_no_UNIQUE")
-                    .IsUnique();
+                    .HasDatabaseName("sing_no_INDEX");                       
 
                 entity.Property(e => e.Id)
                     .HasColumnName("id")
@@ -432,12 +430,8 @@ namespace VodManageSystem.Models.DataModels
             {
                 entity.ToTable("song");
 
-                // removed on 2017-12-04
-                // entity.HasKey(e => e.SongNo); 
-
                 entity.HasIndex(e => e.SongNo)
-                    .HasName("song_no_UNIQUE")
-                    .IsUnique();
+                    .HasDatabaseName("song_no_INDEX");
 
                 // added on 2017-12-04
                 entity.Property(e => e.Id)
@@ -445,13 +439,13 @@ namespace VodManageSystem.Models.DataModels
                     .HasColumnType("int(11)");
 
                 entity.HasIndex(e => e.LanguageId)
-                    .HasName("SongLangFKey_idx");
+                    .HasDatabaseName("SongLangFKey_idx");
 
                 entity.HasIndex(e => e.Singer1Id)
-                    .HasName("SongSinger1FKey_idx");
+                    .HasDatabaseName("SongSinger1FKey_idx");
 
                 entity.HasIndex(e => e.Singer2Id)
-                    .HasName("SongSinger2FKey_idx");
+                    .HasDatabaseName("SongSinger2FKey_idx");
 
                 entity.Property(e => e.SongNo)
                     .HasColumnName("song_no")
@@ -554,12 +548,11 @@ namespace VodManageSystem.Models.DataModels
                 entity.ToTable("user");
 
                 entity.HasIndex(e => e.Id)
-                    .HasName("id_UNIQUE")
+                    .HasDatabaseName("id_UNIQUE")
                     .IsUnique();
 
                 entity.HasIndex(e => e.UserId)
-                    .HasName("userId_UNIQUE")
-                    .IsUnique();
+                    .HasDatabaseName("userId_INDEX");
 
                 entity.Property(e => e.Id)
                     .HasColumnName("id")
