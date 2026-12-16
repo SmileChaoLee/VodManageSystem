@@ -96,11 +96,13 @@ namespace VodManageSystem.Api.Controllers
         public async Task<string> Get(int id)
         {
             // get one Singarea
-            Singarea singarea = await _singareasManager.FindOneSingareaById(id);
+            Singarea? singarea = await _singareasManager.FindOneSingareaById(id);
             JObject jObject = JsonUtil.ConvertSingareaToJsonObject(singarea);
 
-            JObject returnJSON = new JObject();
-            returnJSON.Add("singarea", jObject);
+            JObject returnJSON = new()
+            {
+                { "singarea", jObject }
+            };
 
             return returnJSON.ToString();
         }

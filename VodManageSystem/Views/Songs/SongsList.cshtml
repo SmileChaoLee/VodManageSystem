@@ -6,7 +6,7 @@
 
 @{
     var songStateJson = ViewBag.SongState as string;
-    StateOfRequest songState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(songStateJson ?? "{}");
+    StateOfRequest songState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(songStateJson ?? "{}", new StateOfRequest("SongNo"));
     DateTime endTime = DateTime.Now;
     double diff = ( (TimeSpan)(endTime - songState.StartTime) ).TotalMilliseconds;
     ViewData["Title"] = "Songs Management ---- elapsed time = " + diff;

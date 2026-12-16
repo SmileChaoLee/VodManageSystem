@@ -5,7 +5,7 @@
 @model IEnumerable<VodManageSystem.Models.DataModels.Singer>
 
 @{
-    StateOfRequest singerState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.SingerState as string);
+    StateOfRequest singerState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.SingerState as string, new StateOfRequest("SingNo"));
     DateTime endTime = DateTime.Now;
     double diff = ( (TimeSpan)(endTime - singerState.StartTime) ).TotalMilliseconds;
     ViewData["Title"] = "Singers Management ---- elapsed time = " + diff;

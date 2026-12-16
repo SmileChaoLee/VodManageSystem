@@ -19,15 +19,14 @@ namespace VodManageSystem.Utilities
         /// <param name="createYn">If set to <c>true</c> create yn.</param>
         /// <typeparam name="T">true--Create new instance if string is null or empty
         /// false--use default value if string is null or empty </typeparam>
-        public static T GetObjectFromJsonString<T>(string song_state) where T : class
+        public static T GetObjectFromJsonString<T>(string? song_state, T default_value) where T : class
         {
-            T obj = default(T);
-
-            if (!string.IsNullOrEmpty(song_state) )
+            T? obj = null;
+            if (!string.IsNullOrEmpty(song_state))
             {
                 obj = JsonConvert.DeserializeObject<T>(song_state);
             }
-
+            obj ??= default_value;
             return obj;
         }
 
@@ -37,7 +36,7 @@ namespace VodManageSystem.Utilities
         /// <returns>The json string from object.</returns>
         /// <param name="obj">Object.</param>
         /// <typeparam name="T">The 1st type parameter.</typeparam>
-        public static string SetJsonStringFromObject<T>(T obj) where T : class 
+        public static string? SetJsonStringFromObject<T>(T obj) where T : class 
         {
             if (obj == null)
             {
@@ -55,7 +54,7 @@ namespace VodManageSystem.Utilities
 
         public static JObject ConvertSingerToJsonObject(Singer singer)
         {
-            JObject jObject = new JObject();
+            JObject jObject = [];
             if (singer == null)
             {
                 return jObject;
@@ -74,9 +73,9 @@ namespace VodManageSystem.Utilities
             return jObject;
         }
 
-        public static JObject ConvertSongToJsonObject(Song song)
+        public static JObject ConvertSongToJsonObject(Song? song)
         {
-            JObject jObject = new JObject();
+            JObject jObject = [];
             if (song == null)
             {
                 return jObject;
@@ -136,7 +135,7 @@ namespace VodManageSystem.Utilities
             return jObject;
         }
 
-        public static JObject ConvertLanguageToJsonObject(Language language)
+        public static JObject ConvertLanguageToJsonObject(Language? language)
         {
             JObject jObject = new JObject();
             if (language == null)
@@ -152,7 +151,7 @@ namespace VodManageSystem.Utilities
             return jObject;
         }
 
-        public static JObject ConvertSingareaToJsonObject(Singarea singarea)
+        public static JObject ConvertSingareaToJsonObject(Singarea? singarea)
         {
             JObject jObject = [];
             if (singarea == null)

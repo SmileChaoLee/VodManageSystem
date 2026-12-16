@@ -33,16 +33,8 @@ namespace VodManageSystem.Controllers
             // new Index.cshtml
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View();
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             // go to singers management main menu
             return RedirectToAction(nameof(SingersList), new { singer_state = temp_state });    // (action, parameters)
         }
@@ -53,15 +45,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             List<Singer> singers = _singersManager.GetOnePageOfSingers(mState);
 
             ViewBag.SingerState = JsonUtil.SetJsonStringFromObject(mState);
@@ -84,17 +68,9 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
             if (string.IsNullOrEmpty(sing_no))
             {
@@ -152,19 +128,11 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.CurrentPageNo = 1;    // go to first page
             mState.StartTime = DateTime.Now;
 
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             return RedirectToAction(nameof(SingersList), new { singer_state = temp_state });
         }
 
@@ -174,19 +142,11 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
             // mState.CurrentPageNo = Int32.MaxValue / mState.PageSize;  // default  value for View
             mState.CurrentPageNo = -1; // present the last page
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             return RedirectToAction(nameof(SingersList), new { singer_state = temp_state });
         }
 
@@ -196,19 +156,11 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
             mState.CurrentPageNo--;    // go to previous page
 
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             return RedirectToAction(nameof(SingersList), new { singer_state = temp_state });
         }
 
@@ -218,19 +170,11 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
             mState.CurrentPageNo++;    // go to next page
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
             return RedirectToAction(nameof(SingersList), new { singer_state = temp_state });
         }
 
@@ -240,16 +184,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
-
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             if ((mState.IsFirstAddRecord) || (mState.OrgId == 0))
             {
                 // the first id of this page became the selected original id
@@ -260,7 +195,7 @@ namespace VodManageSystem.Controllers
             List<SelectListItem> singareaSelectList = _singareasManager.GetSelectListOfSingareas(new StateOfRequest("AreaNa"));
             ViewBag.SingareaList = singareaSelectList;
             mState.StartTime = DateTime.Now;
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             ViewBag.SingerState = temp_state; // pass the Json string to View
 
             Singer singer = new Singer(); // create a new Singer object
@@ -276,23 +211,15 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
             int orgId = mState.OrgId;
             string sButton = submitbutton.ToUpper();
             if (sButton == "CANCEL")
             {
-                Singer newSinger = new Singer();
+                Singer newSinger = new();
                 List<Singer> singersTemp = _singersManager.FindOnePageOfSingersForOneSinger(mState, newSinger, orgId);
                 mState.IsFirstAddRecord = true;
                 temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -308,7 +235,7 @@ namespace VodManageSystem.Controllers
                 {
                     // succeeded to add the singer
                     mState.OrgId = singer.Id;
-                    mState.OrgNo = singer.SingNo;
+                    mState.OrgNo = singer.SingNo?? string.Empty;
                     mState.IsFirstAddRecord = false;
                     temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -337,28 +264,26 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             int id = mState.OrgId;
-            Singer singer = await _singersManager.FindOneSingerById(id);
+            Singer? singer = await _singersManager.FindOneSingerById(id);
 
             if (singer == null)
             {
                 // go to previous view (List view)
-                return Redirect(HttpContext.Request.Headers["Referer"]);
+                string referer = HttpContext.Request.Headers.Referer.ToString();
+                if (string.IsNullOrEmpty(referer))
+                {
+                    return RedirectToAction(nameof(SingersList));
+                }
+
+                return Redirect(referer);
             }
             else
             {
                 mState.OrgId = singer.Id;
-                mState.OrgNo = singer.SingNo;
-                string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+                mState.OrgNo = singer.SingNo?? string.Empty;
+                string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 List<SelectListItem> singareaSelectList = _singareasManager.GetSelectListOfSingareas(new StateOfRequest("AreaNa"));
                 ViewBag.SingareaList = singareaSelectList;
@@ -375,17 +300,9 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
             int orgId = mState.OrgId;    // = singer.Id
             string sButton = submitbutton.ToUpper();
@@ -394,7 +311,7 @@ namespace VodManageSystem.Controllers
                 temp_state = JsonUtil.SetJsonStringFromObject(mState);
                 return RedirectToAction(nameof(SingersList), new { singer_state = temp_state });
             }
-            if (singer.PicFile == null) singer.PicFile = "";
+            singer.PicFile ??= "";
             if (ModelState.IsValid)
             {
                 // start updating table
@@ -402,7 +319,7 @@ namespace VodManageSystem.Controllers
                 if (result == ErrorCodeModel.Succeeded)
                 {
                     // succeeded to update
-                    Singer newSinger = new Singer();
+                    Singer newSinger = new();
                     List<Singer> singersTemp = _singersManager.FindOnePageOfSingersForOneSinger(mState, newSinger, orgId);
                     temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -432,28 +349,26 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             int id = mState.OrgId;
-            Singer singer = await _singersManager.FindOneSingerById(id);
+            Singer? singer = await _singersManager.FindOneSingerById(id);
 
             if (singer == null)
             {
                 // go to previous view (List view)
-                return Redirect(HttpContext.Request.Headers["Referer"]);
+                string referer = HttpContext.Request.Headers.Referer.ToString();
+                if (string.IsNullOrEmpty(referer))
+                {
+                    return RedirectToAction(nameof(SingersList));
+                }
+
+                return Redirect(referer);
             }
             else
             {
                 mState.OrgId = id;
-                mState.OrgNo = singer.SingNo;
-                string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+                mState.OrgNo = singer.SingNo?? string.Empty;
+                string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 List<SelectListItem> singareaSelectList = _singareasManager.GetSelectListOfSingareas(new StateOfRequest("AreaNa"));
                 ViewBag.SingareaList = singareaSelectList;
@@ -470,17 +385,9 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
             int orgId = mState.OrgId;
             string sButton = submitbutton.ToUpper();
@@ -527,27 +434,25 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
-            Singer singer = await _singersManager.FindOneSingerById(mState.OrgId);
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
+            Singer? singer = await _singersManager.FindOneSingerById(mState.OrgId);
 
             if (singer == null)
             {
                 // go to previous view (List view)
-                return Redirect(HttpContext.Request.Headers["Referer"]);
+                string referer = HttpContext.Request.Headers.Referer.ToString();
+                if (string.IsNullOrEmpty(referer))
+                {
+                    return RedirectToAction(nameof(SingersList));
+                }
+
+                return Redirect(referer);
             }
             else
             {
                 mState.OrgId = singer.Id;
-                mState.OrgNo = singer.SingNo;
-                string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+                mState.OrgNo = singer.SingNo?? string.Empty;
+                string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 List<SelectListItem> singareaSelectList = _singareasManager.GetSelectListOfSingareas(new StateOfRequest("AreaNa"));
                 ViewBag.SingareaList = singareaSelectList;
@@ -563,20 +468,11 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
-
             int orgId = mState.OrgId;
             List<Singer> singersTemp = _singersManager.GetOnePageOfSingers(mState);
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
             ViewBag.SingerState = temp_state;
 
@@ -589,56 +485,14 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState;
-            if (string.IsNullOrEmpty(singer_state))
-            {
-                mState = new StateOfRequest("SingNo");
-            }
-            else
-            {
-                mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state);
-            }
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(singer_state, new StateOfRequest("SingNo"));
             mState.StartTime = DateTime.Now;
-
-            // Added on 2018-11-24
-            // start from first page
             mState.CurrentPageNo = 1;
             List<Singer> singersTemp = _singersManager.GetOnePageOfSingers(mState);
-            string temp_state = JsonUtil.SetJsonStringFromObject(mState);
+            string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             ViewBag.SingerState = temp_state;
 
             return View(nameof(SingersList), singersTemp);
-
-
-            // removed on 2018-11-24
-            /*
-            int orgId = 0;
-            if (mState.OrgId == 0)
-            {
-                // no singer found or selected in this page
-                // then use the first singer of this page
-                orgId = mState.FirstId;
-            }
-            else
-            {
-                orgId = mState.OrgId;
-            }
-
-            if (orgId != 0)
-            {
-                Singer singer = new Singer();
-                List<Singer> singersTemp = _singersManager.FindOnePageOfSingersForOneSinger(mState, singer, orgId);
-                string temp_state = JsonUtil.SetJsonStringFromObject(mState);
-
-                ViewBag.SingerState = temp_state;
-                return View(nameof(SingersList), singersTemp);
-            }
-            else
-            {
-                // return to the previous page
-                return Redirect(HttpContext.Request.Headers["Referer"]);
-            }
-            */
         }
     }
 }

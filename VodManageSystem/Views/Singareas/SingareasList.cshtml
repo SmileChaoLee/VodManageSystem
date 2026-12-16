@@ -5,7 +5,7 @@
 @model IEnumerable<VodManageSystem.Models.DataModels.Singarea>
 
 @{
-    StateOfRequest singareaState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.SingareaState as string);
+    StateOfRequest singareaState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.SingareaState as string, new StateOfRequest("AreaNo"));
     DateTime endTime = DateTime.Now;
     double diff = ( (TimeSpan)(endTime - singareaState.StartTime) ).TotalMilliseconds;
     ViewData["Title"] = "Singer Areas Management ---- elapsed time = " + diff;

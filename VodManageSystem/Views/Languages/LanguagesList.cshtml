@@ -5,7 +5,7 @@
 @model IEnumerable<VodManageSystem.Models.DataModels.Language>
 
 @{
-    StateOfRequest languageState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.LanguageState as string);
+    StateOfRequest languageState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.LanguageState as string, new StateOfRequest("LangNo"));
     DateTime endTime = DateTime.Now;
     double diff = ( (TimeSpan)(endTime - languageState.StartTime) ).TotalMilliseconds;
     ViewData["Title"] = "Languages Management ---- elapsed time = " + diff;
