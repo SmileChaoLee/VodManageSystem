@@ -2,7 +2,7 @@
 
 @{
     string boolString = "false";    // default is "Add" or "Edit" --> writable
-    string vBag = ViewBag.Action as string;
+    string? vBag = ViewBag.Action as string;
     if (!string.IsNullOrEmpty(vBag))
     {
         if ( (vBag.Trim() == "Delete") || (vBag.Trim() == "Details") )
@@ -26,8 +26,8 @@
         $("#OneSingerForm").validate({
             rules: {
                 SingNo: {
-                    required: true,
-                    minlength: 5,
+                    required: false,
+                    minlength: 0,
                     maxlength: 5,
                     pattern: "[0-9]{5}"
                 },

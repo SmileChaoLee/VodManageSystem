@@ -79,7 +79,7 @@ namespace VodManageSystem.Models.Dao
             return result;
         }
 
-        private void UpdateStateOfRequest(StateOfRequest mState, Singer firstSinger, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
+        private void UpdateStateOfRequest(StateOfRequest mState, Singer? firstSinger, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
         {
             mState.CurrentPageNo = pageNo;
             mState.PageSize = pageSize;
@@ -101,7 +101,7 @@ namespace VodManageSystem.Models.Dao
             }
         }
 
-        private IQueryable<Singer>? GetAllSingersIQueryableWithoutFilter(StateOfRequest mState)
+        private IQueryable<Singer>? GetAllSingersIQueryableWithoutFilter(StateOfRequest? mState)
         {
             if (mState == null)
             {
@@ -140,9 +140,9 @@ namespace VodManageSystem.Models.Dao
             return singers;
         }
 
-        private IQueryable<Singer> GetSingersIQueryableAddFilter(IQueryable<Singer> originalSingers, string filter)
+        private static IQueryable<Singer>? GetSingersIQueryableAddFilter(IQueryable<Singer>? originalSingers, string filter)
         {
-            IQueryable<Singer> singers = originalSingers;
+            IQueryable<Singer>? singers = originalSingers;
             if ((originalSingers != null) && (!string.IsNullOrEmpty(filter)))
             {
                 string queryString = filter.Trim();
@@ -171,9 +171,9 @@ namespace VodManageSystem.Models.Dao
             return singers;
         }
 
-        private IQueryable<Singer> GetAllSingersIQueryable(StateOfRequest mState)
+        private IQueryable<Singer>? GetAllSingersIQueryable(StateOfRequest mState)
         {
-            IQueryable<Singer> singers = GetAllSingersIQueryableWithoutFilter(mState);
+            IQueryable<Singer>? singers = GetAllSingersIQueryableWithoutFilter(mState);
             singers = GetSingersIQueryableAddFilter(singers, mState.QueryCondition);
 
             return singers;
@@ -183,7 +183,7 @@ namespace VodManageSystem.Models.Dao
 
 
         // public methods
-        public List<Singer> GetAllSingers(StateOfRequest mState) {
+        public List<Singer> GetAllSingers(StateOfRequest? mState) {
             if (mState == null)
             {
                 return new List<Singer>();  // return empty list
@@ -195,7 +195,7 @@ namespace VodManageSystem.Models.Dao
             return totalSingers;
         }
 
-        public List<Singer> GetOnePageOfSingers(StateOfRequest mState)
+        public List<Singer> GetOnePageOfSingers(StateOfRequest? mState)
         {
             if (mState == null)
             {
@@ -208,7 +208,7 @@ namespace VodManageSystem.Models.Dao
                 return new List<Singer>();
             }
 
-            IQueryable<Singer> totalSingers = GetAllSingersIQueryable(mState);
+            IQueryable<Singer>? totalSingers = GetAllSingersIQueryable(mState);
             if (totalSingers == null)
             {
                 return new List<Singer>();
@@ -252,23 +252,23 @@ namespace VodManageSystem.Models.Dao
             return singers;
         }
 
-        public List<Singer> GetOnePageOfSingersByAreaSex(StateOfRequest mState, int areaId, string sex, bool isWebAPI)
+        public List<Singer> GetOnePageOfSingersByAreaSex(StateOfRequest? mState, int areaId, string sex, bool isWebAPI)
         {
             if (mState == null)
             {
-                return new List<Singer>();
+                return [];
             }
             int pageSize = mState.PageSize;
             if (pageSize <= 0)
             {
                 Console.WriteLine("pageSize cannot be less than 0.");
-                return new List<Singer>();
+                return [];
             }
 
-            IQueryable<Singer> totalSingers = GetAllSingersIQueryable(mState);
+            IQueryable<Singer>? totalSingers = GetAllSingersIQueryable(mState);
             if (totalSingers == null)
             {
-                return new List<Singer>();
+                return [];
             }
 
             if (sex == "0")
@@ -348,7 +348,7 @@ namespace VodManageSystem.Models.Dao
         /// <param name="mState">Singer state.</param>
         /// <param name="singer">Singer.</param>
         /// <param name="id">Identifier.</param>
-        public List<Singer> FindOnePageOfSingersForOneSinger(StateOfRequest mState, Singer singer, int id)
+        public List<Singer> FindOnePageOfSingersForOneSinger(StateOfRequest? mState, Singer? singer, int id)
         {
             if ((mState == null) || (singer == null))
             {
@@ -361,15 +361,15 @@ namespace VodManageSystem.Models.Dao
                 return new List<Singer>();
             }
 
-            IQueryable<Singer> totalSingers = GetAllSingersIQueryable(mState);
+            IQueryable<Singer>? totalSingers = GetAllSingersIQueryable(mState);
             if (totalSingers == null)
             {
                 return new List<Singer>();
             }
 
-            List<Singer> singers = null;
-            Singer singerWithIndex = null;
-            IQueryable<Singer> singersTempList = null;
+            List<Singer>? singers = null;
+            Singer? singerWithIndex = null;
+            IQueryable<Singer>? singersTempList = null;
 
             string orderByParam = mState.OrderBy.Trim();
 
@@ -416,7 +416,7 @@ namespace VodManageSystem.Models.Dao
                     // Singer Table is empty
                     UpdateStateOfRequest(mState, singerWithIndex, mState.CurrentPageNo, pageSize, 0, 0, true);
                     // return empty list
-                    return new List<Singer>();
+                    return [];
                 }
                 else
                 {
@@ -508,7 +508,7 @@ namespace VodManageSystem.Models.Dao
         /// </summary>
         /// <returns>Return the error code.</returns>
         /// <param name="singer">Singer.</param>
-        public async Task<int> AddOneSingerToTable(Singer singer)
+        public async Task<int> AddOneSingerToTable(Singer? singer)
         {
             int result = ErrorCodeModel.ErrorBecauseBugs;
             if (singer == null)
@@ -517,20 +517,6 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SingerIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(singer.SingNo))
-            {
-                // the singer no that input by user is empty
-                result = ErrorCodeModel.SingerNoIsEmpty;
-                return result;
-            }
-            Singer oldSinger = await FindOneSingerBySingNo(singer.SingNo);
-            if (oldSinger != null)
-            {
-                // singer no is duplicate
-                result = ErrorCodeModel.SingerNoDuplicate;
-                return result;
-            }
-
             // verifying the validation for singer data
             int validCode = await VerifySinger(singer);
             if (validCode != ErrorCodeModel.Succeeded)
@@ -539,6 +525,7 @@ namespace VodManageSystem.Models.Dao
                 result = validCode;
                 return result;
             }
+            singer.SingNo = (singer.SingNo ?? "").Trim();
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -581,24 +568,8 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SingerIsNull;
                 return result;
             }
-            if (string.IsNullOrEmpty(singer.SingNo))
-            {
-                // the singer no that input by user is empty
-                result = ErrorCodeModel.SingerNoIsEmpty;
-                return result;
-            }
-            Singer newSinger = await FindOneSingerBySingNo(singer.SingNo);
-            if (newSinger != null)
-            {
-                if (newSinger.Id != id)
-                {
-                    // singer no is duplicate
-                    result = ErrorCodeModel.SingerNoDuplicate;
-                    return result;
-                }
-            }
-
-            Singer orgSinger = await FindOneSingerById(id);
+            singer.SingNo = (singer.SingNo ?? "").Trim();
+            Singer? orgSinger = await FindOneSingerById(id);
             if (orgSinger == null)
             {
                 // the original singer does not exist any more
@@ -621,60 +592,9 @@ namespace VodManageSystem.Models.Dao
                 // check if entry state changed
                 if ( (_context.Entry(orgSinger).State) == EntityState.Modified)
                 {
-                    using (var dbTransaction = _context.Database.BeginTransaction())
-                    {
-                        try
-                        {
-                            await _context.SaveChangesAsync();
-                            dbTransaction.Commit();
-                            result = ErrorCodeModel.Succeeded; // succeeded to update
-                        }
-                        catch (DbUpdateException ex)
-                        {
-                            string msg = ex.ToString();
-                            Console.WriteLine("Failed to update singer table: \n" + msg);
-                            dbTransaction.Rollback();
-                            result = ErrorCodeModel.DatabaseError;
-                        }
-                    }
-                }
-                else
-                {
-                    result = ErrorCodeModel.SingerNotChanged; // no changed
-                }
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Deletes the one singer by singer no.
-        /// </summary>
-        /// <returns>Return the error code.</returns>
-        /// <param name="sing_no">Singer no.</param>
-        public async Task<int> DeleteOneSingerBySingNo(string sing_no)
-        {
-            int result = ErrorCodeModel.ErrorBecauseBugs;
-            if (string.IsNullOrEmpty(sing_no))
-            {
-                // its a bug, the original singer no is empty
-                result = ErrorCodeModel.OriginalSingerNoIsEmpty;
-                return result;
-            }
-
-            Singer orgSinger = await FindOneSingerBySingNo(sing_no);
-            if (orgSinger == null)
-            {
-                // the original singer does not exist any more
-                result = ErrorCodeModel.OriginalSingerNotExist;
-            }
-            else
-            {
-                using (var dbTransaction = _context.Database.BeginTransaction())
-                {
+                    using var dbTransaction = _context.Database.BeginTransaction();
                     try
                     {
-                        _context.Singer.Remove(orgSinger);
                         await _context.SaveChangesAsync();
                         dbTransaction.Commit();
                         result = ErrorCodeModel.Succeeded; // succeeded to update
@@ -682,10 +602,14 @@ namespace VodManageSystem.Models.Dao
                     catch (DbUpdateException ex)
                     {
                         string msg = ex.ToString();
-                        Console.WriteLine("Failed to delete one singer. Please see log file.\n" + msg);
+                        Console.WriteLine("Failed to update singer table: \n" + msg);
                         dbTransaction.Rollback();
                         result = ErrorCodeModel.DatabaseError;
                     }
+                }
+                else
+                {
+                    result = ErrorCodeModel.SingerNotChanged; // no changed
                 }
             }
 
@@ -707,7 +631,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Singer orgSinger = await FindOneSingerById(id);
+            Singer? orgSinger = await FindOneSingerById(id);
             if (orgSinger == null)
             {
                 // the original singer does not exist any more

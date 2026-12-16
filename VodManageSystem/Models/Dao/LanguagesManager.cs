@@ -57,7 +57,7 @@ namespace VodManageSystem.Models.Dao
             return result;
         }
 
-        void UpdateStateOfRequest(StateOfRequest mState, Language firstLanguage, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
+        static void UpdateStateOfRequest(StateOfRequest mState, Language? firstLanguage, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
         {
             mState.CurrentPageNo = pageNo;
             mState.PageSize = pageSize;
@@ -79,7 +79,7 @@ namespace VodManageSystem.Models.Dao
             }
         }
 
-        private IQueryable<Language> GetAllLanguagesIQueryable(StateOfRequest mState)
+        private IQueryable<Language>? GetAllLanguagesIQueryable(StateOfRequest? mState)
         {
             if (mState == null)
             {
@@ -121,11 +121,11 @@ namespace VodManageSystem.Models.Dao
         // end of private methods
 
         // public methods
-        public List<Language> GetAllLanguages(StateOfRequest mState)
+        public List<Language> GetAllLanguages(StateOfRequest? mState)
         {
             if (mState == null)
             {
-                return new List<Language>();    // return empty list
+                return [];    // return empty list
             }
             int pageSize = mState.PageSize;
             if (pageSize <= 0)
@@ -140,11 +140,11 @@ namespace VodManageSystem.Models.Dao
             return totalLanguages;
         }
 
-        public List<Language> GetOnePageOfLanguages(StateOfRequest mState)
+        public List<Language> GetOnePageOfLanguages(StateOfRequest? mState)
         {
             if (mState == null)
             {
-                return new List<Language>();
+                return [];
             }
             int pageSize = mState.PageSize;
             if (pageSize <= 0)
@@ -153,7 +153,7 @@ namespace VodManageSystem.Models.Dao
                 return new List<Language>();
             }
 
-            IQueryable<Language> totalLanguages = GetAllLanguagesIQueryable(mState);
+            IQueryable<Language>? totalLanguages = GetAllLanguagesIQueryable(mState);
             if (totalLanguages == null)
             {
                 return new List<Language>();
@@ -224,11 +224,11 @@ namespace VodManageSystem.Models.Dao
         /// <param name="mState">Language state.</param>
         /// <param name="language">Language.</param>
         /// <param name="id">Identifier.</param>
-        public List<Language> FindOnePageOfLanguagesForOneLanguage(StateOfRequest mState, Language language, int id)
+        public List<Language> FindOnePageOfLanguagesForOneLanguage(StateOfRequest? mState, Language? language, int id)
         {
             if ( (mState == null) || (language == null) )
             {
-                return new List<Language>();
+                return [];
             }
             int pageSize = mState.PageSize;
             if (pageSize <= 0)
@@ -237,15 +237,15 @@ namespace VodManageSystem.Models.Dao
                 return new List<Language>();
             }
 
-            IQueryable<Language> totalLanguages = GetAllLanguagesIQueryable(mState);
+            IQueryable<Language>? totalLanguages = GetAllLanguagesIQueryable(mState);
             if (totalLanguages == null)
             {
-                return new List<Language>();
+                return [];
             }
 
-            List<Language> languages = null;
-            Language languageWithIndex = null;
-            IQueryable<Language> languagesTempList = null;
+            List<Language>? languages = null;
+            Language? languageWithIndex = null;
+            IQueryable<Language>? languagesTempList = null;
 
             string orderByParam = mState.OrderBy.Trim();
             if (id >= 0)
@@ -275,7 +275,7 @@ namespace VodManageSystem.Models.Dao
                 else
                 {
                     // not inside range of roder by then return empty lsit
-                    return new List<Language>();
+                    return [];
                 }
             }
 
@@ -294,7 +294,7 @@ namespace VodManageSystem.Models.Dao
                     // Language Table is empty
                     UpdateStateOfRequest(mState, languageWithIndex, mState.CurrentPageNo, pageSize, 0, 0, true);
                     // return empty list
-                    return new List<Language>();
+                    return [];
                 }
                 else
                 {
@@ -393,7 +393,7 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.LanguageIsNull;
                 return result;
             }
-            language.LangNo ??= "";
+            language.LangNo = (language.LangNo ?? "").Trim();
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -436,7 +436,7 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.LanguageIsNull;
                 return result;
             }
-            language.LangNo ??= "";
+            language.LangNo = (language.LangNo ?? "").Trim();
             Language? orgLanguage = await FindOneLanguageById(id);
             if (orgLanguage == null)
             {
@@ -492,7 +492,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Language orgLanguage = await FindOneLanguageByLangNo(lang_no);
+            Language? orgLanguage = await FindOneLanguageByLangNo(lang_no);
             if (orgLanguage == null)
             {
                 // the original language does not exist any more
@@ -537,7 +537,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Language orgLanguage = await FindOneLanguageById(id);
+            Language? orgLanguage = await FindOneLanguageById(id);
             if (orgLanguage == null)
             {
                 // the original language does not exist any more

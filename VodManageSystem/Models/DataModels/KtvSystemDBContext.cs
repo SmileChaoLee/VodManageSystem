@@ -66,7 +66,7 @@ namespace VodManageSystem.Models.DataModels
                 entity.ToTable("computer");
 
                 entity.HasIndex(e => e.ComputerId)
-                    .HasName("computer_id_UNIQUE")
+                    .HasDatabaseName("computer_id_UNIQUE")
                     .IsUnique();
 
                 entity.Property(e => e.ComputerId)
@@ -586,7 +586,7 @@ namespace VodManageSystem.Models.DataModels
                 entity.ToTable("playerscore");
 
                 entity.HasIndex(e => e.Id)
-                    .HasName("id_UNIQUE")
+                    .HasDatabaseName("id_UNIQUE")
                     .IsUnique();
                 
                 entity.Property(e => e.Id)
