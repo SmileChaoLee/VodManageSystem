@@ -16,11 +16,11 @@
 <script type="text/javascript">
     // jQuery function to set focus on first input item
     $( document ).ready(function() {
-        $('form input[type="text"]').prop("readonly",@boolString);
-        $('form input[type="number"]').prop("readonly",@boolString);
+        $('form input[type="text"]:not([readonly])').prop("readonly",@boolString);
+        $('form input[type="number"]:not([readonly])').prop("readonly",@boolString);
         $('form input[type="date"]').prop("readonly",@boolString);
         $('form select').prop("disabled",@boolString);
-        $('form input:first').focus();
+        $('#SingNa').focus();
 
         // validattion
         $("#OneSingerForm").validate({

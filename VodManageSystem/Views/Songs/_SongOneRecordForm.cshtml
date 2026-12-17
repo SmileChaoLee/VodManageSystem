@@ -73,13 +73,11 @@
         <tr>
             <td class="labelname">Song No.</td>
             <td>
-                <!-- input type="text" id="SongNo" name="SongNo" maxlength="6" value="@Html.DisplayFor(model=>model.SongNo)" / -->
-                <!-- input asp-for="SongNo" class="first" maxlength="6" / -->
-                <!-- span asp-validation-for="SongNo" class="text-danger" / -->
+                <input asp-for="SongNo" type="hidden" class="first" maxlength="6" readonly />
+                <span asp-validation-for="SongNo" class="text-danger" />
             </td>
             <td class="labelname">Song Title</td>
             <td>
-                <!-- input type="text" id="SongNa" name="SongNa" maxlength="36" value="@Html.DisplayFor(model=>model.SongNa)" / -->
                 <input asp-for="SongNa" maxlength="36"/>
                 <span asp-validation-for="SongNa" class="text-danger"></span>
             </td>

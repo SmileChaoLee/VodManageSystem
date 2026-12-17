@@ -16,9 +16,9 @@
 <script type="text/javascript">
     // jQuery function to set focus on first input item
     $( document ).ready(function() {
-        $('form input[type="text"]').prop("readonly",@boolString);
-        $('form input[type="number"]').prop("readonly",@boolString);
-        $('form input:first').focus();
+        $('form input[type="text"]:not([readonly])').prop("readonly",@boolString);
+        $('form input[type="number"]:not([readonly])').prop("readonly",@boolString);
+        $('#AreaNa').focus();
 
         // validattion
         $("#OneSingareaForm").validate({
