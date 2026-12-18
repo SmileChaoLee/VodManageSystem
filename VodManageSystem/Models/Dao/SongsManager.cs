@@ -283,6 +283,20 @@ namespace VodManageSystem.Models.Dao
                         {
                             songs = songs.Where(x => x.SongNa != null && x.SongNa.Contains(fieldSubValue));
                         }
+                        else if (fieldName.Equals("LangId", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (int.TryParse(fieldSubValue, out var langId))
+                            {
+                                songs = songs.Where(x => x.LanguageId == langId);
+                            }
+                        }
+                        else if (fieldName.Equals("NumWords", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (int.TryParse(fieldSubValue, out var num))
+                            {
+                                songs = songs.Where(x => x.SNumWord == num);
+                            }
+                        }
                         // Add more fields here as needed, use the string "VideoReady" for the u2bkaraoke Android App filter
                         else if (fieldName.Equals("VideoReady", StringComparison.OrdinalIgnoreCase)) {
                             Console.WriteLine("GetSongsIQueryableAddFilter.Video Ready Only");
