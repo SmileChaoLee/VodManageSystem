@@ -124,6 +124,34 @@ namespace VodManageSystem.Api.Controllers
             return jObjectForAll.ToString();
         }
 
+        [HttpGet("[Action]/{pageSize}/{pageNo}")]
+        public string NewSongs(int pageSize, int pageNo)
+        {
+            Console.WriteLine("HttpGet[\"/NewSongs/{ pageSize}/{ pageNo}\")]");
+            return NewSongs(pageSize, pageNo, "");
+        }
+
+        [HttpGet("[Action]/{pageSize}/{pageNo}/{filter}")]
+        public string NewSongs(int pageSize, int pageNo, string filter)
+        {
+            Console.WriteLine("HttpGet[\"/NewSongs/{ pageSize}/{ pageNo}/{filter}\")]");
+            return GetNewSongsOrHotSong(pageSize, pageNo, filter, 0);
+        }
+
+        [HttpGet("[Action]/{pageSize}/{pageNo}")]
+        public string HotSongs(int pageSize, int pageNo)
+        {
+            Console.WriteLine("HttpGet[\"/HotSongs/{ pageSize}/{ pageNo}\")]");
+            return HotSongs(pageSize, pageNo, "");
+        }
+
+        [HttpGet("[Action]/{pageSize}/{pageNo}/{filter}")]
+        public string HotSongs(int pageSize, int pageNo, string filter)
+        {
+            Console.WriteLine("HttpGet[\"/HotSongs/{ pageSize}/{ pageNo}/{filter}\")]");
+            return GetNewSongsOrHotSong(pageSize, pageNo, filter, 1);
+        }                
+
         // POST api/values
         [HttpPost]
         public void Post([FromBody]string value)
@@ -261,5 +289,44 @@ namespace VodManageSystem.Api.Controllers
 
             return jObjectForAll;
         }
+
+        private string GetNewSongsOrHotSong(int pageSize, int pageNo, string filter, int option)
+        {
+            Console.WriteLine("HttpGet[\"/NewSongs/{ pageSize}/{ pageNo}/{filter}\")]");
+            string filterParam;
+            if (string.IsNullOrEmpty(filter))
+            {
+                filterParam = "";
+            }
+            else
+            {
+                filterParam = filter.Trim();
+            }
+            StateOfRequest mState = new("")
+            {
+                PageSize = pageSize,
+                CurrentPageNo = pageNo,
+                QueryCondition = filterParam
+            };
+
+            List<Song> songs = _songsManager.GetOnePageOfNewSongsOrHotSongs(mState, option);
+            JObject jObjectForAll = new()
+            {
+                { "pageNo", mState.CurrentPageNo },
+                { "pageSize", mState.PageSize },
+                { "totalRecords", mState.TotalRecords },
+                { "totalPages", mState.TotalPages }
+            };
+            JObject jObject;
+            JArray jArray = new JArray();
+            foreach (var song in songs)
+            {
+                jObject = JsonUtil.ConvertSongToJsonObject(song);
+                jArray.Add(jObject);
+            }
+            jObjectForAll.Add("songs", jArray);
+
+            return jObjectForAll.ToString();
+        }        
     }
 }

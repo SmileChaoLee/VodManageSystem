@@ -256,23 +256,24 @@ namespace VodManageSystem.Models.Dao
 
         private static IQueryable<Song> GetSongsIQueryableAddFilter(IQueryable<Song> originalSongs, string filter)
         {
-            Console.WriteLine("GetSongsIQueryableAddFilter.filter = " + filter);
+            var logStr = "GetSongsIQueryableAddFilter";
+            Console.WriteLine($"{logStr}.filter =  {filter}");
             IQueryable<Song> emptySongs = Enumerable.Empty<Song>().AsQueryable();
             IQueryable<Song> songs = originalSongs ?? emptySongs;
             
-            Console.WriteLine("GetSongsIQueryableAddFilter.originalSongs = " + originalSongs);
+            Console.WriteLine($"{logStr}.originalSongs =  {originalSongs}");
             if ((originalSongs != null) && (!string.IsNullOrEmpty(filter)))
             {
                 // Split by '+' and remove empty entries to handle trailing or double '+'
                 string[] filterParts = filter.Split(new[] { '+' }, StringSplitOptions.RemoveEmptyEntries);
                 // Iterate through parts in pairs (FieldName + Value)
-                Console.WriteLine("GetSongsIQueryableAddFilter.filterParts.Length = " + filterParts.Length);
+                Console.WriteLine($"{logStr}.filterParts.Length =  {filterParts.Length}");
                 for (int i = 0; i < filterParts.Length - 1; i += 2)
                 {
                     string fieldName = filterParts[i].Trim();
                     string fieldSubValue = filterParts[i + 1].Trim();
-                    Console.WriteLine("GetSongsIQueryableAddFilter.fieldName = " + fieldName);
-                    Console.WriteLine("GetSongsIQueryableAddFilter.fieldSubValue  = " + fieldSubValue);
+                    Console.WriteLine($"{logStr}.fieldName =  {fieldName}");
+                    Console.WriteLine($"{logStr}.fieldSubValue =  {fieldSubValue}");
                     if (!string.IsNullOrEmpty(fieldSubValue))
                     {
                         if (fieldName.Equals("SongNo", StringComparison.OrdinalIgnoreCase))
@@ -285,21 +286,42 @@ namespace VodManageSystem.Models.Dao
                         }
                         else if (fieldName.Equals("LangId", StringComparison.OrdinalIgnoreCase))
                         {
-                            if (int.TryParse(fieldSubValue, out var langId))
+                            if (Int32.TryParse(fieldSubValue, out int langId))
                             {
-                                songs = songs.Where(x => x.LanguageId == langId);
+                                Console.WriteLine($"{logStr}.langId = {langId}");
                             }
+                            else
+                            {
+                                Console.WriteLine($"{logStr}.Conversion failed. The string is not a valid integer.");
+                                // 'langId' will be -1 here if the conversion fails.
+                                langId = -1;
+                            }
+                            songs = songs.Where(x => x.LanguageId == langId);
                         }
                         else if (fieldName.Equals("NumWords", StringComparison.OrdinalIgnoreCase))
                         {
-                            if (int.TryParse(fieldSubValue, out var num))
+                            if (Int32.TryParse(fieldSubValue, out int num))
                             {
-                                songs = songs.Where(x => x.SNumWord == num);
+                                Console.WriteLine($"{logStr}.num = {num}");
                             }
+                            else
+                            {
+                                Console.WriteLine($"{logStr}.Conversion failed. The string is not a valid integer.");
+                                // 'num' will be -1 here if the conversion fails.                                
+                                num = -1;   
+                            }
+                            if (num < 10)
+                            {
+                                songs = songs.Where(x => x.SNumWord == num);    
+                            }
+                            else
+                            {
+                                songs = songs.Where(x => x.SNumWord >= num);
+                            } 
                         }
                         // Add more fields here as needed, use the string "VideoReady" for the u2bkaraoke Android App filter
-                        else if (fieldName.Equals("VideoReady", StringComparison.OrdinalIgnoreCase)) {
-                            Console.WriteLine("GetSongsIQueryableAddFilter.Video Ready Only");
+                        else if (fieldName.Equals("VideoReady", StringComparison.OrdinalIgnoreCase)) {                            
+                            Console.WriteLine($"{logStr}.Video Ready Only");
                             songs = songs.Where( x => (x.MMpeg == "00") && (x.NMpeg == "00"));
                         }                        
                     }
@@ -390,8 +412,7 @@ namespace VodManageSystem.Models.Dao
             totalSongs = ApplyInvalidVideoIdFilter(totalSongs, mState, invalidVideoIds);
 
             if (!string.IsNullOrEmpty(numWords)) {
-                int number;
-                if (Int32.TryParse(numWords, out number))
+                if (Int32.TryParse(numWords, out int number))
                 {
                     Console.WriteLine($"{logStr} parsed: {number}");
                 }
@@ -599,7 +620,7 @@ namespace VodManageSystem.Models.Dao
             IQueryable<Song> totalSongs = GetAllSongsIQueryable(mState);
             if (totalSongs == null)
             {
-                return new List<Song>();
+                return [];
             }
 
             if (numOfWords > 0)
@@ -650,6 +671,90 @@ namespace VodManageSystem.Models.Dao
 
             return songs;
         }
+
+        public List<Song> GetOnePageOfNewSongsOrHotSongs(StateOfRequest mState, int option)
+        {
+            if (mState == null)
+            {
+                return [];
+            }
+            int pageSize = mState.PageSize;
+            if (pageSize <= 0)
+            {
+                Console.WriteLine("pageSize cannot be less than 0.");
+                return [];
+            }
+
+            IQueryable<Song> totalSongs = GetAllSongsIQueryableBasic(mState);
+            if (totalSongs == null)
+            {
+                return [];
+            }
+
+            List<int> languageIds = [.. totalSongs.Select(x => x.LanguageId).Distinct()];
+            List<Song> tempSongs = [];
+            if (option == 0)    // for NewSongs
+            {
+            foreach (int languageId in languageIds)
+                {
+                    tempSongs.AddRange(
+                        [.. totalSongs.Where(x => x.LanguageId == languageId)
+                            .OrderByDescending(x => x.InDate)
+                            .Take(100)]);
+                }
+                totalSongs = tempSongs.OrderByDescending(x => x.InDate).AsQueryable();
+            }
+            else    // for HotSongs
+            {
+                foreach (int languageId in languageIds)
+                {
+                    // totalSongs = totalSongs.Where(x => x.LanguageId == languageId).OrderByDescending(x=>x.OrderNum).Take(200);
+                    tempSongs.AddRange(
+                        [.. totalSongs.Where(x => x.LanguageId == languageId)
+                            .OrderByDescending(x => x.OrderNum)
+                            .Take(200)]);
+                }
+                totalSongs = tempSongs.OrderByDescending(x => x.OrderNum).AsQueryable();                
+            }
+            totalSongs = GetSongsIQueryableAddFilter(totalSongs, mState.QueryCondition);
+
+            int[] returnNumbers = GetTotalRecordsAndPages(totalSongs, pageSize);
+            int totalRecords = returnNumbers[0];            
+            int totalPages = returnNumbers[1];
+
+            int pageNo = mState.CurrentPageNo;
+            if (pageNo == -1)
+            {
+                // get the last page
+                pageNo = totalPages;
+            }
+            else if (pageNo == -100)
+            {
+                // get all songs
+                pageNo = 1; // restore pageNo to 1
+                pageSize = totalRecords;    // added on 2018-11-26
+                totalPages = 1; //  added on 2018-11-26
+            }
+            else
+            {
+                if (pageNo < 1)
+                {
+                    pageNo = 1;
+                }
+                else if (pageNo > totalPages)
+                {
+                    pageNo = totalPages;
+                }
+            }
+
+            int recordNum = (pageNo - 1) * pageSize;
+            if (recordNum < 0) recordNum = 0;
+            List<Song> songs = [.. totalSongs.ToList().Skip(recordNum).Take(pageSize)];
+
+            UpdateStateOfRequest(mState, songs.FirstOrDefault(), pageNo, pageSize, totalRecords, totalPages);
+
+            return songs;
+        }        
 
         public List<Song> GetOnePageOfNewSongByLanguageId(StateOfRequest mState, int languageId, bool isWebAPI)
         {
