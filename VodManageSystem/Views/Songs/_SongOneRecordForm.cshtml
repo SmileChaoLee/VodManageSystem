@@ -71,11 +71,6 @@
             </td>
         </tr>
         <tr>
-            <td class="labelname">Song No.</td>
-            <td>
-                <input asp-for="SongNo" type="hidden" class="first" maxlength="6" readonly />
-                <span asp-validation-for="SongNo" class="text-danger" />
-            </td>
             <td class="labelname">Song Title</td>
             <td>
                 <input asp-for="SongNa" maxlength="36"/>
@@ -91,18 +86,6 @@
             <td>
                 <input type="number" asp-for="SNumWord" class="first" maxlength="2" />
                 <span asp-validation-for="SNumWord" class="text-danger"></span>
-            </td>
-        </tr>
-        <tr>
-            <td class="labelname">Num_fw</td>
-            <td>
-                <input type="number" asp-for="NumFw" class="first" maxlength="2" />
-                <span asp-validation-for="NumFw" class="text-danger"></span>
-            </td>
-            <td class="labelname">Num_pw</td>
-            <td>
-                <input asp-for="NumPw" class="first" maxlength="1" />
-                <span asp-validation-for="NumPw" class="text-danger"></span>
             </td>
         </tr>
         <tr>
@@ -170,7 +153,6 @@
         <tr>
             <td class="labelname">In_Date</td>
             <td>
-                <input type="hidden" asp-for="OrdNo" />
                 <input type="hidden" asp-for="OrderNum" />
                 <input type="hidden" asp-for="OrdOldN" />
                 <input type="date" asp-for="InDate" class="first" />

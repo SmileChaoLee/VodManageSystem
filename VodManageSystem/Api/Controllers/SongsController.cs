@@ -41,7 +41,7 @@ namespace VodManageSystem.Api.Controllers
         {
             Console.WriteLine("Get all songs.");
 
-            StateOfRequest mState = new("SongNo")
+            StateOfRequest mState = new("SongNa")
             {
                 CurrentPageNo = 1,
                 PageSize = 10
@@ -94,7 +94,7 @@ namespace VodManageSystem.Api.Controllers
             return jObjectForAll.ToString();
         }
 
-        // GET api/values/10/1/"SongNo"
+        // GET api/values/10/1/"SongNa"
         [HttpGet("{pageSize}/{pageNo}/{orderBy}")]
         public string Get(int pageSize, int pageNo, string orderBy)
         {
@@ -103,7 +103,7 @@ namespace VodManageSystem.Api.Controllers
             return jObjectForAll.ToString();
         }
 
-        // GET api/values/10/1/"SongNo"/"10"    // filter is number of words
+        // GET api/values/10/1/"SongNa"/"10"    // filter is number of words
         [HttpGet("{pageSize}/{pageNo}/{orderBy}/{numWords}")]
         public string Get(int pageSize, int pageNo, string orderBy, string numWords)
         {
@@ -113,7 +113,7 @@ namespace VodManageSystem.Api.Controllers
         }
 
 
-        // GET api/values/10/1/"SongNo"/true/"愛你"    // filter is a part of song name
+        // GET api/values/10/1/"SongNa"/true/"愛你"    // filter is a part of song name
         [HttpGet("{pageSize}/{pageNo}/{orderBy}/{useFilter}/{filter}")]
         public string Get(int pageSize, int pageNo, string orderBy, bool useFilter, string filter)
         {

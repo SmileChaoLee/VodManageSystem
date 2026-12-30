@@ -19,7 +19,7 @@ namespace VodManageSystem.Controllers
     /// <summary>
     /// Song controller.
     /// The controller uses TempData extension method to keep some data that it needs.
-    /// Like current page no., Song.SongNo, OrderBy, and QueryCondition
+    /// Like current page no., OrderBy, and QueryCondition
     /// Use TempDate.Set() to add or reset data and use TempData.Peek() to have data
     /// but not to remove from TempData dictionary. If TempDate.Get() is used, data will be removed
     /// after Get() method.
@@ -54,7 +54,7 @@ namespace VodManageSystem.Controllers
             // new Index.cshtml
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View();
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
             return RedirectToAction(nameof(SongsList), new { song_state = temp_state });    // (action, parameters)
@@ -67,7 +67,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             List<Song> songs = await GetOnePageOfSongs(mState);
 
             ViewBag.SongState = JsonUtil.SetJsonStringFromObject(mState);
@@ -80,7 +80,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             if (mState.InvalidVideoIdFilter)
             {
                 mState.InvalidVideoIdFilter = false;
@@ -156,7 +156,7 @@ namespace VodManageSystem.Controllers
             
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
             
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
 
             Song? selectedSong = null;
             if (selectedSongId > 0)
@@ -184,7 +184,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
 
             if (selectedSongId > 0 && !string.IsNullOrWhiteSpace(videoId))
             {
@@ -317,7 +317,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             Console.WriteLine("Find.orderBy = " + mState.OrderBy);
 
             mState.StartTime = DateTime.Now;
@@ -383,7 +383,6 @@ namespace VodManageSystem.Controllers
 
             Song song = new()
             {
-                SongNo = song_no,  // for order by "SongNo"
                 SongNa = song_na,  // for order by "SongNa"
                 VodNo = vod_no,    // for order by "VodNo"
                 Language = new Language() // for order by "SongNa"
@@ -424,7 +423,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.CurrentPageNo = 1;    // go to first page
             mState.StartTime = DateTime.Now;
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -438,7 +437,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
             // mState.CurrentPageNo = Int32.MaxValue / mState.PageSize;  // default value for View
             mState.CurrentPageNo = -1;   // present last page
@@ -453,7 +452,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
             mState.CurrentPageNo--;    // go to previous page
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -467,7 +466,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
             mState.CurrentPageNo++;    // go to next page
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -481,7 +480,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             if ( (mState.IsFirstAddRecord ) || (mState.OrgId == 0) )
             {
                 // the first id of this page became the selected original id
@@ -507,11 +506,11 @@ namespace VodManageSystem.Controllers
         // Adds a song to Song table
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Add(string submitbutton, string song_state, [Bind("Id","SongNo,SongNa,SNumWord,NumFw,NumPw,Chor,NMpeg,MMpeg,VodYn,VodNo,Pathname,InDate,LanguageId,Singer1Id,Singer2Id")] Song song)
+        public async Task<IActionResult> Add(string submitbutton, string song_state, [Bind("Id","SongNa,SNumWord,Chor,NMpeg,MMpeg,VodYn,VodNo,Pathname,InDate,LanguageId,Singer1Id,Singer2Id")] Song song)
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
 
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -535,7 +534,6 @@ namespace VodManageSystem.Controllers
                     // succeeded to add the song
                     // Song newSong = new Song();
                     mState.OrgId = song.Id;
-                    mState.OrgNo = song.SongNo ?? string.Empty;
                     mState.IsFirstAddRecord = false;    // becomes not the first add
                     temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -566,7 +564,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             int id = mState.OrgId;
 
             Song? song = await _songsManager.FindOneSongById(id);
@@ -580,7 +578,6 @@ namespace VodManageSystem.Controllers
             else
             {
                 mState.OrgId = song.Id;
-                mState.OrgNo = song.SongNo ?? string.Empty;
                 string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 List<SelectListItem> languageSelectList = _languagesManager.GetSelectListOfLanguages(new StateOfRequest("LangNa"));
@@ -597,15 +594,14 @@ namespace VodManageSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string submitbutton, string song_state,
-        [Bind("Id","SongNo,SongNa,LanguageId,SNumWord,NumFw,NumPw,Singer1Id,Singer2Id,Chor,VodYn,NMpeg,MMpeg,VodNo,Pathname,OrdNo,OrderNum,OrdOldN,InDate")] Song song)
+        [Bind("Id","SongNa,LanguageId,SNumWord,Singer1Id,Singer2Id,Chor,VodYn,NMpeg,MMpeg,VodNo,Pathname,OrderNum,OrdOldN,InDate")] Song song)
         {
-            Console.WriteLine("song.OrdNo = " + song.OrdNo);
             Console.WriteLine("song.OrderNum = " + song.OrderNum);
             Console.WriteLine("song.OrdOldN = " + song.OrdOldN);
             
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -655,7 +651,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             int id = mState.OrgId;
 
             Song? song = await _songsManager.FindOneSongById(id);
@@ -669,7 +665,6 @@ namespace VodManageSystem.Controllers
             else
             {
                 mState.OrgId = id;
-                mState.OrgNo = song.SongNo ?? string.Empty;
                 string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 List<SelectListItem> languageSelectList = _languagesManager.GetSelectListOfLanguages(new StateOfRequest("LangNa"));
@@ -686,11 +681,11 @@ namespace VodManageSystem.Controllers
         // POST: Song/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(string submitbutton, string song_state, [Bind("Id","SongNo,SongNa,SNumWord,NumFw,NumPw,Chor,NMpeg,MMpeg,VodYn,VodNo,Pathname,InDate,LanguageId,Singer1Id,Singer2Id")] Song song)
+        public async Task<IActionResult> DeleteConfirmed(string submitbutton, string song_state, [Bind("Id","SongNa,SNumWord,Chor,NMpeg,MMpeg,VodYn,VodNo,Pathname,InDate,LanguageId,Singer1Id,Singer2Id")] Song song)
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
 
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -741,7 +736,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             
             Song? song = await _songsManager.FindOneSongById(mState.OrgId);
             if (song == null)
@@ -754,7 +749,6 @@ namespace VodManageSystem.Controllers
             else
             {
                 mState.OrgId = song.Id;
-                mState.OrgNo = song.SongNo ?? string.Empty;
                 string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 List<SelectListItem> languageSelectList = _languagesManager.GetSelectListOfLanguages(new StateOfRequest("LangNa"));
@@ -774,7 +768,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
 
             int orgId = mState.OrgId;
@@ -792,7 +786,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(song_state, new StateOfRequest("SongNa"));
             mState.StartTime = DateTime.Now;
 
             mState.CurrentPageNo = 1;

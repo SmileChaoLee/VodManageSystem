@@ -16,11 +16,8 @@ namespace VodManageSystem.Models.DataModels
         {
             // initialize the properties
             Id = 0; // There will not be 0 for id=0 in Song table 
-            SongNo = "";
             SongNa = "";
             SNumWord = 0;   // number of words in song title
-            NumFw = 0;      // the behua of the first word of the song
-            NumPw = "A";    // the pinyin of the first word of the song 
             LanguageId = 1;
             // LangNo = "01";   // for madarin song
             Singer1Id = 0;
@@ -35,7 +32,6 @@ namespace VodManageSystem.Models.DataModels
             Pathname = "";  // default is empty, but if VodYn is "Y", then it must not be empty
             InDate = DateTime.Now;
 
-            OrdNo = 0;
             OrdOldN = 0;
             OrderNum = 0;
         }
@@ -47,35 +43,8 @@ namespace VodManageSystem.Models.DataModels
         public void CopyColumnsFrom(Song song)
         {
             Id = song.Id;
-            SongNo = song.SongNo;
             SongNa = song.SongNa;
             SNumWord = song.SNumWord;
-            NumFw = song.NumFw;
-            NumPw = song.NumPw;
-            SeleTf = song.SeleTf;
-
-            /*
-            LanguageId = song.LanguageId;
-            if (song.Language != null)
-            {
-                song.LangNo = song.Language.LangNo;
-            }
-            LangNo = song.LangNo;
-
-            Singer1Id = song.Singer1Id;
-            if (song.Singer1 != null)
-            {
-                song.Singer1No = song.Singer1.SingNo;
-            }
-            Singer1No = song.Singer1No;
-
-            Singer2Id = song.Singer2Id;
-            if (song.Singer2 != null)
-            {
-                song.Singer2No = song.Singer2.SingNo;
-            }
-            Singer2No = song.Singer2No;
-            */
 
             Chor = song.Chor;
             MMpeg = song.MMpeg;
@@ -85,7 +54,6 @@ namespace VodManageSystem.Models.DataModels
             Pathname = song.Pathname;
             InDate = song.InDate;
 
-            OrdNo = song.OrdNo;
             OrdOldN = song.OrdOldN;
             OrderNum = song.OrderNum;
 

@@ -8,14 +8,10 @@ namespace VodManageSystem.Models
 
         public const int SongNotChanged = 0;
         public const int SongIsNull = -2;
-        public const int SongNoIsEmpty = -3;
-        public const int SongNoDuplicate = -4;
-        public const int SongNoIsNotFound = -5;
         public const int Singer1NoNotFound = -7;
         public const int Singer2NoNotFound = -8;
         public const int Singer1DoesNotExist = -58;
         public const int Singer2DoesNotExist = -59;
-        public const int OriginalSongNoIsEmpty = -11;
         public const int OriginalSongNotExist = -12;
         public const int VodNoOfSongIsEmpty = -21;
         public const int PathnameOfVodNoIsEmpty = -22;
@@ -86,20 +82,11 @@ namespace VodManageSystem.Models
                 case SongIsNull:
                     errorMsg = "The object of Song was null.";
                     break;
-                case SongNoIsEmpty:
-                    errorMsg = "Song No. was empty or null.";
-                    break;
-                case SongNoDuplicate:
-                    errorMsg = "Song No. was duplicate.";
-                    break;
                 case Singer1NoNotFound:
                     errorMsg = "The singer No. for first singer was no found";
                     break;
                 case Singer2NoNotFound:
                     errorMsg = "The singer No. for second singer was no found";
-                    break;
-                case OriginalSongNoIsEmpty:
-                    errorMsg = "The original song no was empty or null.";
                     break;
                 case OriginalSongNotExist:
                     errorMsg = "The original song is no logner exist.";

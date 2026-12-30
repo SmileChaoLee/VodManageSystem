@@ -68,16 +68,7 @@
 <link rel="stylesheet" type="text/css" href="~/css/FindRecordStyle.css" /> 
 
 <table class="findTable">
-    <tr>
-        <td>            
-            <input type="radio" name="search_type" value='songno'/>
-            <label class="radio">Song No.</label>
-            <form asp-area="" asp-controller="Songs" asp-action="Find" method="POST" data-search='song_no'>
-                <label>Song No.:
-                    <input name="song_no" type="text" maxlength="6" style='width:120px;' value=""/>
-                </label>
-            </form>
-        </td>    
+    <tr>  
         <td>
             <input type="radio" name="search_type" value='vodno'/>
             <label class="radio">Vod No.</label>

@@ -213,36 +213,32 @@ namespace VodManageSystem.Models.Dao
             {
                 songs = totalSongs;
             }
-            else if (orderByParam.Equals("SongNo", StringComparison.OrdinalIgnoreCase))
-            {
-                songs = totalSongs.OrderBy(x => x.SongNo);
-            }
             else if (orderByParam.Equals("SongNa", StringComparison.OrdinalIgnoreCase))
             {
-                songs = totalSongs.OrderBy(x => x.SongNa).ThenBy(x => x.SongNo);
+                songs = totalSongs.OrderBy(x => x.SongNa);
             }
             else if (orderByParam.Equals("NumWordsSongNa", StringComparison.OrdinalIgnoreCase))
             {
-                songs = totalSongs.OrderBy(x => x.SNumWord).ThenBy(x => x.SongNa).ThenBy(x => x.SongNo);
+                songs = totalSongs.OrderBy(x => x.SNumWord).ThenBy(x => x.SongNa);
             }
             else if (orderByParam.Equals("VodNo", StringComparison.OrdinalIgnoreCase))
             {
-                songs = totalSongs.OrderBy(x => x.VodNo).ThenBy(x => x.SongNo);
+                songs = totalSongs.OrderBy(x => x.VodNo);
             }
             else if (orderByParam.Equals("LangSongNa", StringComparison.OrdinalIgnoreCase))
             {
                 songs = totalSongs.OrderBy(x => x.Language == null)
-                                  .ThenBy(x => (x.Language != null ? x.Language.LangNa : "") + x.SongNa).ThenBy(x => x.SongNo);
+                                  .ThenBy(x => (x.Language != null ? x.Language.LangNa : "") + x.SongNa);
             }
             else if (orderByParam.Equals("Singer1Na", StringComparison.OrdinalIgnoreCase))
             {
                 songs = totalSongs.OrderBy(x => x.Singer1 == null)
-                                  .ThenBy(x => (x.Singer1 != null ? x.Singer1.SingNa : "")).ThenBy(x => x.SongNo);
+                                  .ThenBy(x => (x.Singer1 != null ? x.Singer1.SingNa : ""));
             }
             else if (orderByParam.Equals("Singer2Na", StringComparison.OrdinalIgnoreCase))
             {
                 songs = totalSongs.OrderBy(x => x.Singer2 == null)
-                                  .ThenBy(x => x.Singer2 != null ? x.Singer2.SingNa : "").ThenBy(x => x.SongNo);
+                                  .ThenBy(x => x.Singer2 != null ? x.Singer2.SingNa : "");
             }
             else
             {
@@ -276,11 +272,7 @@ namespace VodManageSystem.Models.Dao
                     Console.WriteLine($"{logStr}.fieldSubValue =  {fieldSubValue}");
                     if (!string.IsNullOrEmpty(fieldSubValue))
                     {
-                        if (fieldName.Equals("SongNo", StringComparison.OrdinalIgnoreCase))
-                        {
-                            songs = songs.Where(x => x.SongNo != null && x.SongNo.Contains(fieldSubValue));
-                        }
-                        else if (fieldName.Equals("SongNa", StringComparison.OrdinalIgnoreCase))
+                        if (fieldName.Equals("SongNa", StringComparison.OrdinalIgnoreCase))
                         {
                             songs = songs.Where(x => x.SongNa != null && x.SongNa.Contains(fieldSubValue));
                         }
@@ -931,11 +923,6 @@ namespace VodManageSystem.Models.Dao
                     int song_id = song.Id;
                     songsTempList = totalSongs.Where(x => (x.Id == song_id));
                 }
-                else if (condition.Equals("SongNo", StringComparison.OrdinalIgnoreCase))
-                {
-                    string song_no = (song.SongNo ?? "").Trim();
-                    songsTempList = totalSongs.Where(x => (x.SongNo ?? "").Trim().StartsWith(song_no));
-                }
                 else if (condition.Equals("SongNa",StringComparison.OrdinalIgnoreCase))
                 {
                     string song_na = (song.SongNa ?? "").Trim();
@@ -1117,7 +1104,6 @@ namespace VodManageSystem.Models.Dao
                 result = validCode;
                 return result;
             }
-            song.SongNo = (song.SongNo ?? "").Trim();
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -1195,7 +1181,6 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SongIsNull;
                 return result;
             }
-            song.SongNo = (song.SongNo ?? "").Trim();
             Song? orgSong = await FindOneSongById(id);
             if (orgSong == null)
             {

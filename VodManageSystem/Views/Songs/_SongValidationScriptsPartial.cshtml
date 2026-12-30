@@ -25,12 +25,6 @@
         // validattion
         $("#OneSongForm").validate({
             rules: {
-                SongNo: {
-                    required: false,
-                    minlength: 0,
-                    maxlength: 8,
-                    pattern: "[0-9 ]{0,8}"
-                },
                 SongNa: {
                     required: true,
                     maxlength: 36
@@ -41,19 +35,6 @@
                     max: 25,
                     minlength: 1,
                     maxlength: 2,
-                },
-                NumFw: {
-                    required: true,
-                    min: 0,
-                    max: 99,
-                    minlength: 1,
-                    maxlength: 2,
-                },
-                NumPw: {
-                    required: true,
-                    minlength: 1,
-                    maxlength: 1,
-                    pattern:"[A-Z]"
                 },
                 NMpeg: {
                     required: true,
@@ -86,12 +67,6 @@
             },
             
             messages: {
-                SongNo: {
-                    required: "Song No. cannot be blank.",
-                    minlength: "At least 6 digits.",
-                    maxlength: "At most 6 digits.",
-                    pattern: "Song No. cannot contain alphabet character."
-                },
                 SongNa: {
                     required: "Song Name cannot be blank.",
                     maxlength: "The maximum string length is 36."
@@ -102,19 +77,6 @@
                     max: "Maximim value is 25.",
                     minlength: "At least 1 digit.",
                     maxlength: "At most 2 digits"
-                },
-                NumFw: {
-                    required: "Strokes for the song is required.",
-                    min: "Minimum value is 0.",
-                    max: "Maximim value is 99.",
-                    minlength: "At least 1 digit.",
-                    maxlength: "At most 2 digits."
-                },
-                NumPw: {
-                    required: "Pinyin for the song is required.",
-                    minlength: "At least 1 alphabet.",
-                    maxlength: "At most 1 alphabet.",
-                    pattern: "Only A-Z."
                 },
                 NMpeg: {
                     required: "Music track must be specified.",

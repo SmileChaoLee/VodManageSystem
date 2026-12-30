@@ -82,18 +82,14 @@ namespace VodManageSystem.Utilities
             }
 
             jObject.Add("id", song.Id);
-            jObject.Add("songNo", song.SongNo);
             jObject.Add("songNa", song.SongNa);
             jObject.Add("sNumWord", song.SNumWord);
-            jObject.Add("numFw", song.NumFw);
-            jObject.Add("numPw", song.NumPw);
             jObject.Add("chor", song.Chor);
             jObject.Add("nMpeg", song.NMpeg);
             jObject.Add("mMpeg", song.MMpeg);
             jObject.Add("vodYn", song.VodYn);
             jObject.Add("vodNo", song.VodNo);
             jObject.Add("pathname", song.Pathname);
-            jObject.Add("ordNo", song.OrdNo);
             jObject.Add("orderNum", song.OrderNum);
             jObject.Add("ordOldN", song.OrdOldN);
             jObject.Add("languageId", song.LanguageId);

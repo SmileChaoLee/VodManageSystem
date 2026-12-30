@@ -61,34 +61,6 @@ namespace VodManageSystem.Models.DataModels
                     .HasMaxLength(1);
             });
 
-            modelBuilder.Entity<Computer>(entity =>
-            {
-                entity.ToTable("computer");
-
-                entity.HasIndex(e => e.ComputerId)
-                    .HasDatabaseName("computer_id_UNIQUE")
-                    .IsUnique();
-
-                entity.Property(e => e.ComputerId)
-                    .HasColumnName("computer_id")
-                    .HasMaxLength(5);
-
-                entity.Property(e => e.BranchId)
-                    .IsRequired()
-                    .HasColumnName("branch_id")
-                    .HasMaxLength(5);
-
-                entity.Property(e => e.RoomNo)
-                    .IsRequired()
-                    .HasColumnName("room_no")
-                    .HasMaxLength(3);
-
-                entity.Property(e => e.SongNo)
-                    .IsRequired()
-                    .HasColumnName("song_no")
-                    .HasMaxLength(6);
-            });
-
             modelBuilder.Entity<Kkk2>(entity =>
             {
                 entity.HasKey(e => e.RNo);
@@ -419,9 +391,6 @@ namespace VodManageSystem.Models.DataModels
             {
                 entity.ToTable("song");
 
-                entity.HasIndex(e => e.SongNo)
-                    .HasDatabaseName("song_no_INDEX");
-
                 // added on 2017-12-04
                 entity.Property(e => e.Id)
                     .HasColumnName("id")
@@ -435,10 +404,6 @@ namespace VodManageSystem.Models.DataModels
 
                 entity.HasIndex(e => e.Singer2Id)
                     .HasDatabaseName("SongSinger2FKey_idx");
-
-                entity.Property(e => e.SongNo)
-                    .HasColumnName("song_no")
-                    .HasMaxLength(6);
 
                 entity.Property(e => e.Chor)
                     .HasColumnName("chor")
@@ -461,18 +426,6 @@ namespace VodManageSystem.Models.DataModels
                     .HasColumnName("n_mpeg")
                     .HasMaxLength(2);
 
-                entity.Property(e => e.NumFw)
-                    .HasColumnName("num_fw")
-                    .HasColumnType("int(2)");
-
-                entity.Property(e => e.NumPw)
-                    .HasColumnName("num_pw")
-                    .HasMaxLength(1);
-
-                entity.Property(e => e.OrdNo)
-                    .HasColumnName("ord_no")
-                    .HasColumnType("int(6)");
-
                 entity.Property(e => e.OrdOldN)
                     .HasColumnName("ord_old_n")
                     .HasColumnType("int(6)");
@@ -488,10 +441,6 @@ namespace VodManageSystem.Models.DataModels
                 entity.Property(e => e.SNumWord)
                     .HasColumnName("s_num_word")
                     .HasColumnType("int(2)");
-                      
-                entity.Property(e => e.SeleTf)
-                    .HasColumnName("sele_tf")
-                    .HasMaxLength(1);
 
                 entity.Property(e => e.Singer1Id)
                     .IsRequired()

@@ -6,7 +6,7 @@
 
 @{
     var songStateJson = ViewBag.SongState as string;
-    StateOfRequest songState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(songStateJson ?? "{}", new StateOfRequest("SongNo"));
+    StateOfRequest songState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(songStateJson ?? "{}", new StateOfRequest("SongNa"));
     DateTime endTime = DateTime.Now;
     double diff = ( (TimeSpan)(endTime - songState.StartTime) ).TotalMilliseconds;
     ViewData["Title"] = "Songs Management ---- elapsed time = " + diff;
@@ -17,7 +17,7 @@
     <script type="text/javascript">
 
         // use jQuery
-        function toSubmit(action, sId, sNo) {
+        function toSubmit(action, sId) {
             var form = '#bodyForm';
             if ( ($(form).length) && (action !== undefined) ) {                
                 // if form with id="bodyForm" exist. jQuery the length is greater than 0.
@@ -32,7 +32,6 @@
                             return false;
                         } else {
                             song_state.OrgId = sId;
-                            song_state.OrgSongNo = sNo;
                         }
                         $('input[name="song_state"]').val(JSON.stringify(song_state));
                     } else {
@@ -91,17 +90,6 @@
             }
         }
 
-        // use JavaScript
-        /* not used
-        function toSubmitJavaScript(action, sId, sNo) {
-            var form = document.getElementById('bodyForm');
-            if (form !== null ) {
-                // if form with id="bodyForm" exist.
-                // toSubmitBodyForm(form, action, sId, sNo);
-            }
-        }
-        */
-
         // highlight item
         var selectedItem = "selectedItem";
         var $items = $('tr.row_item').click(function(event) {
@@ -116,7 +104,6 @@
 
             var song_state = getSongStateValue();
             song_state.OrgId = trData[0];      // reset the oringinal id of song
-            song_state.OrgSongNo = trData[1];  // reset the original song_no
             // reset the value of song_state
             $('input[name="song_state"]').val(JSON.stringify(song_state));
         })
@@ -143,7 +130,8 @@
         <button class="aboveTable" onclick="return toSubmit('/Songs/FirstPage');">First Page</button>&nbsp;
         <button class="aboveTable" onclick="return toSubmit('/Songs/LastPage');">Last Page</button>&nbsp; 
         <button class="aboveTable" onclick="return toSubmit('/Songs/PreviousPage');">Previous Page</button>&nbsp;
-        <button class="aboveTable" onclick="return toSubmit('/Songs/NextPage');">Next Page</button>
+        <button class="aboveTable" onclick="return toSubmit('/Songs/NextPage');">Next Page</button>&nbsp;
+        <button class="crud" style="background-color:orange;" onclick="return toSubmit('/Songs/Add');">Add</button>&nbsp;
         <button class="aboveTable" style="@(songState.InvalidVideoIdFilter ? "background-color:red;color:white;" : "")" onclick="return toggleInvalidVideoIdFilter(this);">Invalid VideoId</button>
         <span id="invalidVideoIdProcessing" class="video-id-processing" role="status" aria-live="polite" hidden>
             <span class="video-id-spinner" aria-hidden="true"></span>Processing
@@ -152,9 +140,6 @@
         {
             <span class="text-danger">@filterError</span>
         }
-        <!--
-        <button class="aboveTable" onclick="return toSubmit('/Songs/BackToDataManageMenu');">Back</button>
-        -->
     </p>
     <table style="margin-top:10px;"> <!-- class="table" -->
         <thead>
@@ -163,22 +148,17 @@
                     @Html.DisplayNameFor(model => model.Id)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(model => model.SongNo)
-                </th>
-                <th>
                     @Html.DisplayNameFor(model => model.SongNa)
                 </th>
                 <th>
-    			    @Html.DisplayNameFor(model => model.Language.LangNa)
+    			    @Html.DisplayNameFor(model => model.Language!.LangNa)
                 </th>
                 <th>NW</th>
-                <th>FW</th>
-                <th>PW</th>
                 <th>
-                    @Html.DisplayNameFor(model => model.Singer1.SingNa)
+                    @Html.DisplayNameFor(model => model.Singer1!.SingNa)
                 </th>
                 <th>
-    			    @Html.DisplayNameFor(model => model.Singer2.SingNa)
+    			    @Html.DisplayNameFor(model => model.Singer2!.SingNa)
                 </th>
                 <th>
                     @Html.DisplayNameFor(model => model.Chor)
@@ -195,9 +175,6 @@
                     @Html.DisplayNameFor(model => model.Pathname)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(model => model.OrdNo)
-                </th>
-                <th>
                     @Html.DisplayNameFor(model => model.OrderNum)
                 </th>
                 <th>
@@ -205,9 +182,6 @@
                 </th>
                 <th/>
                 <th/>
-                <th style="text-align:center;">
-                    <button class="crud" style="background-color:orange;" onclick="return toSubmit('/Songs/Add');">Add</button>&nbsp;
-                </th>
             </tr>
         </thead>
         <tbody>
@@ -224,28 +198,20 @@
                     @Html.DisplayFor(modelItem => item.Id)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.SongNo)
-                </td>
-                <td>
                     @Html.DisplayFor(modelItem => item.SongNa)
                 </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Language.LangNa)
+                <td>                    
+                    @(item.Language?.LangNa ?? "")
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.SNumWord)
                 </td>
+
                 <td>
-                    @Html.DisplayFor(modelItem => item.NumFw)
+                    @(item.Singer1?.SingNa ?? "")
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.NumPw)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Singer1.SingNa)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Singer2.SingNa)
+                    @(item.Singer2?.SingNa ?? "")
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Chor)
@@ -266,9 +232,6 @@
                     @Html.DisplayFor(modelItem => item.Pathname)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.OrdNo)
-                </td>
-                <td>
                     @Html.DisplayFor(modelItem => item.OrderNum)
                 </td>
                 <td>
@@ -277,19 +240,19 @@
                 </td>
 
                 <td style="text-align:center;">
-                    <button class="crud" onclick="return toSubmit('/Songs/Edit','@item.Id','@item.SongNo');">Edit</button>
+                    <button class="crud" onclick="return toSubmit('/Songs/Edit','@item.Id');">Edit</button>
                 </td>
                 <td style="text-align:center;">
-                    <button class="crud" onclick="toSubmit('/Songs/Details','@item.Id','@item.SongNo')">Detail</button>
+                    <button class="crud" onclick="toSubmit('/Songs/Details','@item.Id')">Detail</button>
                 </td>
                 <td style="text-align:center;">
-                    <button class="crud" onclick="return toSubmit('/Songs/Delete','@item.Id','@item.SongNo');">Del</button>
+                    <button class="crud" onclick="return toSubmit('/Songs/Delete','@item.Id');">Del</button>
                 </td>
                 <td style="text-align:center;">
-                    <button class="crud" onclick="return toSubmit('/Songs/SearchYTV1','@item.Id','@item.SongNo');">U2B</button>
+                    <button class="crud" onclick="return toSubmit('/Songs/SearchYTV1','@item.Id');">U2B</button>
                 </td>
                 <td style="text-align:center;">
-                    <button class="crud" onclick="return toSubmit('/Songs/SearchYTV2','@item.Id','@item.SongNo');">S</button>
+                    <button class="crud" onclick="return toSubmit('/Songs/SearchYTV2','@item.Id');">S</button>
                 </td>
 
             </tr>
@@ -299,7 +262,6 @@
     
     <p style="margin-top:10px;">
         <label style="color:brown; font-size:18px;">Order By:</label>
-        <button class="underTable" onclick="return orderBySubmit('SongNo');"     >Song No.</button>&nbsp;
         <button class="underTable" onclick="return orderBySubmit('SongNa');"     >Song Name</button>&nbsp;  
         <button class="underTable" onclick="return orderBySubmit('VodNo');"      >VOD No.</button>&nbsp; 
         <button class="underTable" onclick="return orderBySubmit('LangSongNa');" >Lang+Song Name</button>&nbsp;
