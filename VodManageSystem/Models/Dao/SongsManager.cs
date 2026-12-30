@@ -1086,28 +1086,16 @@ namespace VodManageSystem.Models.Dao
                     .SetProperty(song => song.MMpeg, "99"));
         }
 
-        /// <summary>
-        /// Finds the one song by song no.
-        /// </summary>
-        /// <returns>The one song by song no.</returns>
-        /// <param name="song_no">Song no.</param>
-        public async Task<Song> FindOneSongBySongNo(string song_no)
-        {
-            Song song = await _context.Song.Where(x=>x.SongNo == song_no).Include(x=>x.Language)
-                            .Include(x=>x.Singer1).Include(x=>x.Singer2).SingleOrDefaultAsync();
-
-            return song;
-        }
 
         /// <summary>
         /// Finds the one song by identifier.
         /// </summary>
         /// <returns>The one song by identifier (Song.Id).</returns>
         /// <param name="id">the id of the song.</param>
-        public async Task<Song> FindOneSongById(int id)
+        public async Task<Song?> FindOneSongById(int id)
         {
             // find a song from context
-            Song song = await _context.Song.Where(x=>x.Id == id).Include(x=>x.Language)
+            Song? song = await _context.Song.Where(x=>x.Id == id).Include(x=>x.Language)
                         .Include(x=>x.Singer1).Include(x=>x.Singer2).SingleOrDefaultAsync();
 
             return song;
@@ -1262,51 +1250,6 @@ namespace VodManageSystem.Models.Dao
         }
 
         /// <summary>
-        /// Deletes the one song by song no.
-        /// </summary>
-        /// <returns>Return the error code.</returns>
-        /// <param name="song_no">Song no.</param>
-        public async Task<int> DeleteOneSongBySongNo(string song_no)
-        {
-            int result = ErrorCodeModel.ErrorBecauseBugs;
-            if (string.IsNullOrEmpty(song_no))
-            {
-                // its a bug, the original song no is empty
-                result = ErrorCodeModel.OriginalSongNoIsEmpty;
-                return result;
-            }
-
-            Song orgSong = await FindOneSongBySongNo(song_no);
-            if (orgSong == null)
-            {
-                // the original song does not exist any more
-                result = ErrorCodeModel.OriginalSongNotExist;
-            }
-            else
-            {
-                using (var dbTransaction = _context.Database.BeginTransaction())
-                {
-                    try
-                    {
-                        _context.Song.Remove(orgSong);
-                        await _context.SaveChangesAsync();
-                        dbTransaction.Commit();
-                        result = ErrorCodeModel.Succeeded; // succeeded to update
-                    }
-                    catch (DbUpdateException ex)
-                    {
-                        string msg = ex.ToString();
-                        Console.WriteLine("Failed to delete one song. Please see log file.\n" + msg);
-                        dbTransaction.Rollback();
-                        result = ErrorCodeModel.DatabaseError;
-                    }
-                }
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Deletes the one song by identifier.
         /// </summary>
         /// <returns>Return the error code.</returns>
@@ -1321,7 +1264,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Song orgSong = await FindOneSongById(id);
+            Song? orgSong = await FindOneSongById(id);
             if (orgSong == null)
             {
                 // the original song does not exist any more

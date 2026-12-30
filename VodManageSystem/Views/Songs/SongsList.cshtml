@@ -26,9 +26,8 @@
                         var song_state = getSongStateValue();                    
                         if (action==='/Songs/SearchYTV1' || action==='/Songs/SearchYTV2') {
                             $('input[name="selectedSongId"]').val(sId);
-                            $('input[name="selectedSongNo"]').val(sNo);
                             $('input[name="song_state"]').val(JSON.stringify(song_state));
-                            var queryString = '?selectedSongId=' + encodeURIComponent(sId) + '&selectedSongNo=' + encodeURIComponent(sNo || '') + '&song_state=' + encodeURIComponent(JSON.stringify(song_state));                            
+                            var queryString = '?selectedSongId=' + encodeURIComponent(sId) + '&song_state=' + encodeURIComponent(JSON.stringify(song_state));                            
                             window.location.href = action + queryString;
                             return false;
                         } else {
@@ -138,7 +137,6 @@
 <form id="bodyForm" asp-area="" asp-controller="" asp-action="" method="get">
     <input type="hidden" name="song_state" value="@ViewBag.SongState" />
     <input type="hidden" name="selectedSongId" value="" />
-    <input type="hidden" name="selectedSongNo" value="" />
 	<p>
         <button class="aboveTable" onclick="return toSubmit('/Songs/Find');">Find</button>&nbsp;
         <button class="aboveTable" onclick="return toSubmit('/Songs/Print');">Print</button>&nbsp;  

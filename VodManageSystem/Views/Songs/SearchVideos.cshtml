@@ -17,7 +17,7 @@
     </form>
     @if (!string.IsNullOrWhiteSpace(ViewBag.SelectedSongName as string))
     {
-        <p style="margin:0; color:#444;">Song: @ViewBag.SelectedSongNo - @ViewBag.SelectedSongName</p>
+        <p style="margin:0; color:#444;">Song: @ViewBag.SelectedSongName</p>
     }
     @if (!string.IsNullOrWhiteSpace(ViewBag.SearchQuery as string))
     {
@@ -27,7 +27,6 @@
     {
         <form asp-action="@searchAction" asp-controller="Songs" method="get" style="margin:0;">
             <input type="hidden" name="selectedSongId" value="@ViewBag.SelectedSongId" />
-            <input type="hidden" name="selectedSongNo" value="@ViewBag.SelectedSongNo" />
             <input type="hidden" name="song_state" value="@ViewBag.SongState" />
             <input type="hidden" name="pageToken" value="@Model.NextPageToken" />
             <button class="aboveTable" type="submit">Next Search</button>

@@ -136,24 +136,23 @@ namespace VodManageSystem.Controllers
 
         // Get
         [HttpGet, ActionName("SearchYTV1")]
-        public async Task<IActionResult> SearchYTV1(int selectedSongId, string selectedSongNo, string song_state, string? pageToken = null)
+        public async Task<IActionResult> SearchYTV1(int selectedSongId, string song_state, string? pageToken = null)
         {
             Console.WriteLine("SongsController.SearchYTV1");
-            return await SearchYouTubeVideos(1, selectedSongId, selectedSongNo, song_state, pageToken);
+            return await SearchYouTubeVideos(1, selectedSongId, song_state, pageToken);
         }
 
         // Get
         [HttpGet, ActionName("SearchYTV2")]
-        public async Task<IActionResult> SearchYTV2(int selectedSongId, string selectedSongNo, string song_state, string? pageToken = null)
+        public async Task<IActionResult> SearchYTV2(int selectedSongId, string song_state, string? pageToken = null)
         {
             Console.WriteLine("SongsController.SearchYTV2");
-            return await SearchYouTubeVideos(2, selectedSongId, selectedSongNo, song_state, pageToken);
+            return await SearchYouTubeVideos(2, selectedSongId, song_state, pageToken);
         }
 
-        private async Task<IActionResult> SearchYouTubeVideos(int whichApi, int selectedSongId, string selectedSongNo, string song_state, string? pageToken = null)
+        private async Task<IActionResult> SearchYouTubeVideos(int whichApi, int selectedSongId, string song_state, string? pageToken = null)
         {
             Console.WriteLine("SongsController.SearchYouTubeVideos.selectedSongId = " + selectedSongId);
-            Console.WriteLine("SongsController.SearchYouTubeVideos.selectedSongNo = " + selectedSongNo);
             
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
             
@@ -164,15 +163,10 @@ namespace VodManageSystem.Controllers
             {
                 selectedSong = await _songsManager.FindOneSongById(selectedSongId);
             }
-            else if (!string.IsNullOrWhiteSpace(selectedSongNo))
-            {
-                selectedSong = await _songsManager.FindOneSongBySongNo(selectedSongNo);
-            }
 
             List<Song> songs = await GetOnePageOfSongs(mState);
             ViewBag.SongState = JsonUtil.SetJsonStringFromObject(mState);
             ViewBag.SelectedSongId = selectedSong?.Id ?? 0;
-            ViewBag.SelectedSongNo = selectedSong?.SongNo ?? string.Empty;
             ViewBag.SelectedSongName = selectedSong?.SongNa ?? string.Empty;
             YTVideoList videos = new();
             if (selectedSong != null)
