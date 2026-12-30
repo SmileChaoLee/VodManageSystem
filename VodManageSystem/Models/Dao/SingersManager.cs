@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -40,7 +39,7 @@ namespace VodManageSystem.Models.Dao
             int result = ErrorCodeModel.SingareaNoNotFound;
             if (singer.AreaId >= 0)
             {
-                Singarea area = await _context.Singarea.Where(x => x.Id == singer.AreaId).SingleOrDefaultAsync();
+                Singarea? area = await _context.Singarea.Where(x => x.Id == singer.AreaId).SingleOrDefaultAsync();
                 if (area != null)
                 {
                     result = 1; // found singarea
@@ -158,11 +157,11 @@ namespace VodManageSystem.Models.Dao
                     {
                         if (fieldName.Equals("SingNo", StringComparison.OrdinalIgnoreCase))
                         {
-                            singers = originalSingers.Where(x => x.SingNo.Contains(fieldSubValue));
+                            singers = originalSingers.Where(x => x.SingNo != null && x.SingNo.Contains(fieldSubValue));
                         }
                         else if (fieldName.Equals("SingNa", StringComparison.OrdinalIgnoreCase))
                         {
-                            singers = originalSingers.Where(x => x.SingNa.Contains(fieldSubValue));
+                            singers = originalSingers.Where(x => x.SingNa != null && x.SingNa.Contains(fieldSubValue));
                         }
                     }
                 }
@@ -430,18 +429,6 @@ namespace VodManageSystem.Models.Dao
             }
         
             singer.CopyFrom(singerWithIndex);   // return to calling function
-
-            // find the row number of singerWithIndex
-            /*
-            foreach (var singerVar in totalSingers)
-            {
-                ++tempCount;    // first row number is 1
-                if (singerVar.Id == singerWithIndex.Id)
-                {
-                    break;
-                }
-            }
-            */
             // Get the ID we are looking for
             int targetId = singerWithIndex.Id; 
             // Count all singers that appear before the one with the target ID
@@ -478,26 +465,13 @@ namespace VodManageSystem.Models.Dao
         }
 
         /// <summary>
-        /// Finds the one singer by singer no.
-        /// </summary>
-        /// <returns>The one singer by singer no.</returns>
-        /// <param name="sing_no">Singer no.</param>
-        public async Task<Singer> FindOneSingerBySingNo(string sing_no)
-        {
-            Singer singer = await _context.Singer.Include(x=>x.Singarea)
-                            .Where(x=>x.SingNo == sing_no).SingleOrDefaultAsync();
-
-            return singer;
-        }
-
-        /// <summary>
         /// Finds the one singer by identifier.
         /// </summary>
         /// <returns>The one singer by identifier (Singer.Id).</returns>
         /// <param name="id">the id of the singer.</param>
-        public async Task<Singer> FindOneSingerById(int id)
+        public async Task<Singer?> FindOneSingerById(int id)
         {
-            Singer singer = await _context.Singer.Include(x=>x.Singarea)
+            Singer? singer = await _context.Singer.Include(x=>x.Singarea)
                             .Where(x=>x.Id == id).SingleOrDefaultAsync();
 
             return singer;

@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using VodManageSystem.Models;
 using VodManageSystem.Models.Dao;
 using VodManageSystem.Models.DataModels;
@@ -98,9 +96,11 @@ namespace VodManageSystem.Controllers
 
             string searchType = search_type.Trim();
             mState.OrderBy = searchType;
-            Language language = new Language(); // new object
-            language.LangNo = lang_no;  // for order by "LangNo"
-            language.LangNa = lang_na;  // for order by "LangNa"
+            Language language = new()
+            {
+                LangNo = lang_no,  // for order by "LangNo"
+                LangNa = lang_na  // for order by "LangNa"
+            }; // new object
 
             List<Language> languagesTemp = _languagesManager.FindOnePageOfLanguagesForOneLanguage(mState, language, -1);
             temp_state = JsonUtil.SetJsonStringFromObject(mState);

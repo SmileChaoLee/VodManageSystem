@@ -28,10 +28,9 @@ namespace VodManageSystem.ExtensionMethods
         /// <param name="tempData">Temp data.</param>
         /// <param name="key">Key.</param>
         /// <typeparam name="T">The 1st type parameter.</typeparam>
-        public static T Get<T>(this ITempDataDictionary tempData, string key) where T : class
+        public static T? Get<T>(this ITempDataDictionary tempData, string key) where T : class
         {
-            object o;
-            tempData.TryGetValue(key, out o);
+            tempData.TryGetValue(key, out object? o);
             return o == null ? null : JsonConvert.DeserializeObject<T>((string)o);
         }
 
@@ -42,9 +41,9 @@ namespace VodManageSystem.ExtensionMethods
         /// <param name="tempData">Temp data.</param>
         /// <param name="key">Key.</param>
         /// <typeparam name="T">The 1st type parameter.</typeparam>
-        public static T Peek<T>(this ITempDataDictionary tempData, string key) where T : class
+        public static T? Peek<T>(this ITempDataDictionary tempData, string key) where T : class
         {
-            object o = tempData.Peek(key);
+            object? o = tempData.Peek(key);
             return o == null ? null : JsonConvert.DeserializeObject<T>((string)o);
         }
     }

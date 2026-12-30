@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
@@ -78,13 +77,12 @@ namespace VodManageSystem.Api.Controllers
         {
             // get one song
             Console.WriteLine("Get(int id) = " + id);
-            Song song = await _songsManager.FindOneSongById(id);
+            Song? song = await _songsManager.FindOneSongById(id);
             JObject jObject = JsonUtil.ConvertSongToJsonObject(song);
-            JObject returnJSON = new JObject
+            return new JObject
             {
                 { "song", jObject }
-            };
-            return returnJSON.ToString();
+            }.ToString();
         }
 
         // GET api/values/10/1

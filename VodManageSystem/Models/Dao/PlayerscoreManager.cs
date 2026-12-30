@@ -29,7 +29,7 @@ namespace VodManageSystem.Models.Dao
         /// <returns>The total page of Playerscore table.</returns>
         private int[] GetTotalRecordsAndPages(IQueryable<Playerscore> totalPlayerss, int pageSize)    // by condition
         {
-            int[] result = new int[2] { 0, 0 };
+            int[] result = [0, 0];
 
             if (pageSize <= 0)
             {
@@ -52,7 +52,7 @@ namespace VodManageSystem.Models.Dao
             return result;
         }
 
-        private void UpdateStateOfRequest(StateOfRequest mState, Playerscore firstPlayerscore, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
+        private void UpdateStateOfRequest(StateOfRequest mState, Playerscore? firstPlayerscore, int pageNo, int pageSize, int totalRecords, int totalPages, bool isFind = false)
         {
             mState.CurrentPageNo = pageNo;
             mState.PageSize = pageSize;
@@ -74,7 +74,7 @@ namespace VodManageSystem.Models.Dao
             }
         }
 
-        private IQueryable<Playerscore> GetAllPlayerscoresIQueryable(StateOfRequest mState)
+        private IQueryable<Playerscore>? GetAllPlayerscoresIQueryable(StateOfRequest mState)
         {
             if (mState == null)
             {
@@ -118,7 +118,7 @@ namespace VodManageSystem.Models.Dao
         {
             if (mState == null)
             {
-                return new List<Playerscore>();
+                return [];
             }
             int pageSize = mState.PageSize;
             if (pageSize <= 0)
@@ -127,7 +127,7 @@ namespace VodManageSystem.Models.Dao
                 return new List<Playerscore>();
             }
 
-            IQueryable<Playerscore> totalPlayerscores = GetAllPlayerscoresIQueryable(mState);
+            IQueryable<Playerscore>? totalPlayerscores = GetAllPlayerscoresIQueryable(mState);
             if (totalPlayerscores == null)
             {
                 return new List<Playerscore>();
@@ -196,9 +196,9 @@ namespace VodManageSystem.Models.Dao
         /// </summary>
         /// <returns>The one playerscore by playerscore no.</returns>
         /// <param name="playerName">Playerscore no.</param>
-        public async Task<Playerscore> FindOnePlayerscoreByPlayerName(string playerName)
+        public async Task<Playerscore?> FindOnePlayerscoreByPlayerName(string playerName)
         {
-            Playerscore playerscore = await _context.Playerscore.Where(x => x.PlayerName == playerName).SingleOrDefaultAsync();
+            Playerscore? playerscore = await _context.Playerscore.Where(x => x.PlayerName == playerName).SingleOrDefaultAsync();
 
             return playerscore;
         }
@@ -208,9 +208,9 @@ namespace VodManageSystem.Models.Dao
         /// </summary>
         /// <returns>The one playerscore by identifier (Playerscore.Id).</returns>
         /// <param name="id">the id of the playerscore.</param>
-        public async Task<Playerscore> FindOnePlayerscoreById(int id)
+        public async Task<Playerscore?> FindOnePlayerscoreById(int id)
         {
-            Playerscore playerscore = await _context.Playerscore
+            Playerscore? playerscore = await _context.Playerscore
                             .Where(x => x.Id == id).SingleOrDefaultAsync();
 
             return playerscore;
@@ -286,7 +286,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Playerscore orgPlayerscore = await FindOnePlayerscoreById(id);
+            Playerscore? orgPlayerscore = await FindOnePlayerscoreById(id);
             if (orgPlayerscore == null)
             {
                 // the original playerscore does not exist any more
@@ -341,7 +341,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Playerscore orgPlayerscore = await FindOnePlayerscoreById(id);
+            Playerscore? orgPlayerscore = await FindOnePlayerscoreById(id);
             if (orgPlayerscore == null)
             {
                 // the original playerscore does not exist any more

@@ -308,18 +308,6 @@ namespace VodManageSystem.Models.Dao
             }
 
             singarea.CopyFrom(singareaWithIndex);
-
-            // find the row number of singareaWithIndex        
-            /*
-            foreach (var singareaVar in totalSingareas)
-            {
-                ++tempCount;    // first row number is 1
-                if (singareaVar.Id == singareaWithIndex.Id)
-                {
-                    break;
-                }
-            }
-            */
             // Get the ID we are looking for
             int targetId = singareaWithIndex.Id; 
             // Count all singareas that appear before the one with the target ID

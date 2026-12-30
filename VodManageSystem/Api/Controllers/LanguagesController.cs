@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
@@ -36,17 +35,19 @@ namespace VodManageSystem.Api.Controllers
         public string Get()
         {
             // get all languages
-            StateOfRequest mState = new StateOfRequest("LangNo");
+            StateOfRequest mState = new("LangNo");
             List<Language> languages = _languagesManager.GetAllLanguages(mState);
 
             // Convert List<Language> to JSON array
-            JObject jObjectForAll = new JObject();
-            jObjectForAll.Add("pageNo", mState.CurrentPageNo);
-            jObjectForAll.Add("pageSize", mState.PageSize);
-            jObjectForAll.Add("totalRecords", mState.TotalRecords);
-            jObjectForAll.Add("totalPages", mState.TotalPages);
+            JObject jObjectForAll = new()
+            {
+                { "pageNo", mState.CurrentPageNo },
+                { "pageSize", mState.PageSize },
+                { "totalRecords", mState.TotalRecords },
+                { "totalPages", mState.TotalPages }
+            };
             JObject jObject;
-            JArray jArray = new JArray();
+            JArray jArray = [];
             foreach (var language in languages)
             {
                 jObject = JsonUtil.ConvertLanguageToJsonObject(language);
@@ -65,8 +66,10 @@ namespace VodManageSystem.Api.Controllers
             Language language = await _languagesManager.FindOneLanguageById(id);
             JObject jObject = JsonUtil.ConvertLanguageToJsonObject(language);
 
-            JObject returnJSON = new JObject();
-            returnJSON.Add("language", jObject);
+            JObject returnJSON = new()
+            {
+                { "language", jObject }
+            };
 
             return returnJSON.ToString();
         }
@@ -273,12 +276,14 @@ namespace VodManageSystem.Api.Controllers
                 filterParam = filter.Trim();
             }
 
-            StateOfRequest mState = new StateOfRequest(orderByParam);
-            mState.PageSize = pageSize;
-            mState.CurrentPageNo = pageNo;
-            mState.QueryCondition = filterParam;
+            StateOfRequest mState = new(orderByParam)
+            {
+                PageSize = pageSize,
+                CurrentPageNo = pageNo,
+                QueryCondition = filterParam
+            };
 
-            List<Song> songs = new List<Song>();
+            List<Song> songs = [];
             switch (songType) {
                 case Normal_SongType:
                     // normal
@@ -299,13 +304,15 @@ namespace VodManageSystem.Api.Controllers
                     break;
             }
 
-            JObject jObjectForAll = new JObject();
-            jObjectForAll.Add("pageNo", mState.CurrentPageNo);
-            jObjectForAll.Add("pageSize", mState.PageSize);
-            jObjectForAll.Add("totalRecords", mState.TotalRecords);
-            jObjectForAll.Add("totalPages", mState.TotalPages);
+            JObject jObjectForAll = new()
+            {
+                { "pageNo", mState.CurrentPageNo },
+                { "pageSize", mState.PageSize },
+                { "totalRecords", mState.TotalRecords },
+                { "totalPages", mState.TotalPages }
+            };
             JObject jObject;
-            JArray jArray = new JArray();
+            JArray jArray = [];
             foreach (var song in songs)
             {
                 jObject = JsonUtil.ConvertSongToJsonObject(song);

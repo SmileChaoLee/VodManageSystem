@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
@@ -35,7 +34,7 @@ namespace VodManageSystem.Api.Controllers
         {
             Console.WriteLine("Get all singers.");
 
-            StateOfRequest mState = new StateOfRequest("SingNo");
+            StateOfRequest mState = new("SingNo");
 
             List<Singer> singers = _singersManager.GetAllSingers(mState);
 

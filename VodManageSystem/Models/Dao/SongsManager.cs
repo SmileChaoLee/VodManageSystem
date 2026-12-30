@@ -907,12 +907,12 @@ namespace VodManageSystem.Models.Dao
             IQueryable<Song> totalSongs = GetAllSongsIQueryable(mState);
             if (totalSongs == null)
             {
-                return new List<Song>();
+                return [];
             }
 
             totalSongs = ApplyInvalidVideoIdFilter(totalSongs, mState, invalidVideoIds);
 
-            IQueryable<Song> songsTempList = null;
+            IQueryable<Song>? songsTempList = null;
         
             string condition = mState.QueryCondition.Trim();
             Console.WriteLine("FindOnePageOfSongsForOneSong.condition = " + condition);
@@ -989,7 +989,7 @@ namespace VodManageSystem.Models.Dao
             int totalPages = returnNumbers[1];
 
             bool isFound = true;            
-            Song songWithIndex = songsTempList.FirstOrDefault(); // the first one found
+            Song? songWithIndex = songsTempList.FirstOrDefault(); // the first one found
             if (songWithIndex == null)
             {
                 isFound = false;    // song that was assigned is not found
@@ -1153,7 +1153,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
 
-            Song orgSong = await FindOneSongById(id);
+            Song? orgSong = await FindOneSongById(id);
             if (orgSong == null)
             {
                 result = ErrorCodeModel.OriginalSongNotExist;
@@ -1202,7 +1202,7 @@ namespace VodManageSystem.Models.Dao
                 return result;
             }
             song.SongNo = (song.SongNo ?? "").Trim();
-            Song orgSong = await FindOneSongById(id);
+            Song? orgSong = await FindOneSongById(id);
             if (orgSong == null)
             {
                 // the original song does not exist any more
