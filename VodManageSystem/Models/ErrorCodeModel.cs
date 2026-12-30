@@ -8,8 +8,6 @@ namespace VodManageSystem.Models
 
         public const int SongNotChanged = 0;
         public const int SongIsNull = -2;
-        public const int Singer1NoNotFound = -7;
-        public const int Singer2NoNotFound = -8;
         public const int Singer1DoesNotExist = -58;
         public const int Singer2DoesNotExist = -59;
         public const int OriginalSongNotExist = -12;
@@ -27,14 +25,6 @@ namespace VodManageSystem.Models
         public const int OriginalLanguageNoIsEmpty = -36;
         public const int OriginalLanguageNotExist = -37;
         public const int LanguageIdIsSpecified = -38;
-
-        public const int SingareaNotChanged = -40;
-        public const int SingareaIsNull = -42;
-        public const int SingareaNoIsEmpty = -43;
-        public const int SingareaNoDuplicate = -44;
-        public const int SingareaNoNotFound = -45;
-        public const int OriginalSingareaNoIsEmpty = -46;
-        public const int OriginalSingareaNotExist = -47;
 
         public const int SingerNotChanged = -50;
         public const int SingerIsNull = -52;
@@ -82,12 +72,6 @@ namespace VodManageSystem.Models
                 case SongIsNull:
                     errorMsg = "The object of Song was null.";
                     break;
-                case Singer1NoNotFound:
-                    errorMsg = "The singer No. for first singer was no found";
-                    break;
-                case Singer2NoNotFound:
-                    errorMsg = "The singer No. for second singer was no found";
-                    break;
                 case OriginalSongNotExist:
                     errorMsg = "The original song is no logner exist.";
                     break;
@@ -117,27 +101,6 @@ namespace VodManageSystem.Models
                     break;
                 case OriginalLanguageNotExist:
                     errorMsg = "The original language is no logner exist.";
-                    break;
-                case SingareaNotChanged:
-                    errorMsg = "Singarea was unchanged.";
-                    break;
-                case SingareaIsNull:
-                    errorMsg = "The object of Singarea was null.";
-                    break;
-                case SingareaNoIsEmpty:
-                    errorMsg = "Singarea No. was empty or null.";
-                    break;
-                case SingareaNoNotFound:
-                    errorMsg = "Singarea No. was found.";
-                    break;
-                case SingareaNoDuplicate:
-                    errorMsg = "Singarea No. was duplicate.";
-                    break;
-                case OriginalSingareaNoIsEmpty:
-                    errorMsg = "The original singarea no was empty or null.";
-                    break;
-                case OriginalSingareaNotExist:
-                    errorMsg = "The original singarea is no logner exist.";
                     break;
                 case SingerNotChanged:
                     errorMsg = "Singer was unchanged.";

@@ -52,7 +52,7 @@ namespace VodManageSystem.Utilities
         }
 
 
-        public static JObject ConvertSingerToJsonObject(Singer singer)
+        public static JObject ConvertSingerToJsonObject(Singer? singer)
         {
             JObject jObject = [];
             if (singer == null)
@@ -61,13 +61,10 @@ namespace VodManageSystem.Utilities
             }
 
             jObject.Add("id", singer.Id);
-            jObject.Add("singNo", singer.SingNo);
             jObject.Add("singNa", singer.SingNa);
             jObject.Add("sex", singer.Sex);
             jObject.Add("chor", singer.Chor);
             jObject.Add("hot", singer.Hot);
-            jObject.Add("numFw", singer.NumFw);
-            jObject.Add("numPw", singer.NumPw);
             jObject.Add("picFile", singer.PicFile);
 
             return jObject;
@@ -105,7 +102,6 @@ namespace VodManageSystem.Utilities
             jObject.Add("singer1Id", song.Singer1Id);
             if (song.Singer1 != null)
             {
-                jObject.Add("singer1No", song.Singer1.SingNo);
                 jObject.Add("singer1Na", song.Singer1.SingNa);
             }
             else
@@ -116,7 +112,6 @@ namespace VodManageSystem.Utilities
             jObject.Add("singer2Id", song.Singer2Id);
             if (song.Singer2 != null)
             {
-                jObject.Add("singer2No", song.Singer2.SingNo);
                 jObject.Add("singer2Na", song.Singer2.SingNa);
             }
             else
@@ -140,30 +135,6 @@ namespace VodManageSystem.Utilities
 
             jObject.Add("id", language.Id);
             jObject.Add("langNa", language.LangNa);
-
-            return jObject;
-        }
-
-        public static JObject ConvertSingareaToJsonObject(Singarea? singarea)
-        {
-            JObject jObject = [];
-            if (singarea == null)
-            {
-                return jObject;
-            }
-
-            jObject.Add("id", singarea.Id);
-            jObject.Add("areaNo", singarea.AreaNo);
-            jObject.Add("areaNa", singarea.AreaNa);
-            jObject.Add("areaEn", singarea.AreaEn);
-
-            return jObject;
-        }
-
-        public static JObject ConvertSingerTypeToJsonObject(Singarea singarea, string sex)
-        {
-            JObject jObject = ConvertSingareaToJsonObject(singarea);
-            jObject.Add("sex", sex);
 
             return jObject;
         }

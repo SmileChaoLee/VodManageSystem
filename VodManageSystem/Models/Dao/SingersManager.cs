@@ -36,17 +36,7 @@ namespace VodManageSystem.Models.Dao
         private async Task<int> VerifySinger(Singer singer)
         {
             // int result = 1; // valid by verification 
-            int result = ErrorCodeModel.SingareaNoNotFound;
-            if (singer.AreaId >= 0)
-            {
-                Singarea? area = await _context.Singarea.Where(x => x.Id == singer.AreaId).SingleOrDefaultAsync();
-                if (area != null)
-                {
-                    result = 1; // found singarea
-                }
-            }
-
-            return result;
+            return 1;
         }
 
         /// <summary>
@@ -55,7 +45,7 @@ namespace VodManageSystem.Models.Dao
         /// <returns>The total page of IQueryable<Singer>.</returns>
         private int[] GetTotalRecordsAndPages(IQueryable<Singer> totalSingers, int pageSize)    // by condition
         {
-            int[] result = new int[2] { 0, 0 };
+            int[] result = [0, 0];
 
             if (pageSize <= 0)
             {
@@ -113,7 +103,7 @@ namespace VodManageSystem.Models.Dao
                 return null;
             }
 
-            IQueryable<Singer> totalSingers = _context.Singer.Include(x => x.Singarea);
+            IQueryable<Singer> totalSingers = _context.Singer;
 
             IQueryable<Singer>? singers;
 
@@ -122,13 +112,9 @@ namespace VodManageSystem.Models.Dao
             {
                 singers = totalSingers;
             }
-            else if (orderByParam.Equals("SingNo", StringComparison.OrdinalIgnoreCase))
-            {
-                singers = totalSingers.OrderBy(x => x.SingNo);
-            }
             else if (orderByParam.Equals("SingNa", StringComparison.OrdinalIgnoreCase))
             {
-                singers = totalSingers.OrderBy(x => x.SingNa).ThenBy(x => x.SingNo);
+                singers = totalSingers.OrderBy(x => x.SingNa);
             }
             else
             {
@@ -155,11 +141,7 @@ namespace VodManageSystem.Models.Dao
                     string fieldSubValue = queryString.Substring(plusPos + 1).Trim();
                     if (!string.IsNullOrEmpty(fieldSubValue))
                     {
-                        if (fieldName.Equals("SingNo", StringComparison.OrdinalIgnoreCase))
-                        {
-                            singers = originalSingers.Where(x => x.SingNo != null && x.SingNo.Contains(fieldSubValue));
-                        }
-                        else if (fieldName.Equals("SingNa", StringComparison.OrdinalIgnoreCase))
+                        if (fieldName.Equals("SingNa", StringComparison.OrdinalIgnoreCase))
                         {
                             singers = originalSingers.Where(x => x.SingNa != null && x.SingNa.Contains(fieldSubValue));
                         }
@@ -251,75 +233,6 @@ namespace VodManageSystem.Models.Dao
             return singers;
         }
 
-        public List<Singer> GetOnePageOfSingersByAreaSex(StateOfRequest? mState, int areaId, string sex, bool isWebAPI)
-        {
-            if (mState == null)
-            {
-                return [];
-            }
-            int pageSize = mState.PageSize;
-            if (pageSize <= 0)
-            {
-                Console.WriteLine("pageSize cannot be less than 0.");
-                return [];
-            }
-
-            IQueryable<Singer>? totalSingers = GetAllSingersIQueryable(mState);
-            if (totalSingers == null)
-            {
-                return [];
-            }
-
-            if (sex == "0")
-            {
-                totalSingers = totalSingers.Where(x => x.AreaId == areaId);
-            }
-            else
-            {
-                totalSingers = totalSingers.Where(x => (x.AreaId == areaId) && (x.Sex == sex)) ;
-            }
-
-            int[] returnNumbers = GetTotalRecordsAndPages(totalSingers, pageSize);
-            int totalRecords = returnNumbers[0];            
-            int totalPages = returnNumbers[1];
-
-            int pageNo = mState.CurrentPageNo;
-            if (pageNo == -1)
-            {
-                // get the last page
-                pageNo = totalPages;
-            }
-            else if (pageNo == -100)
-            {
-                // get all singers
-                pageNo = 1; // restore pageNo to 1
-                pageSize = totalRecords;
-                totalPages = 1;
-            }
-            else
-            {
-                if (!isWebAPI)
-                {
-                    if (pageNo < 1)
-                    {
-                        pageNo = 1;
-                    }
-                    else if (pageNo > totalPages)
-                    {
-                        pageNo = totalPages;
-                    }
-                }
-            }
-
-            int recordNum = (pageNo - 1) * pageSize;
-            if (recordNum < 0) recordNum = 0;
-            List<Singer> singers = totalSingers.Skip(recordNum).Take(pageSize).ToList();
-
-            UpdateStateOfRequest(mState, singers.FirstOrDefault(), pageNo, pageSize, totalRecords, totalPages);
-
-            return singers;
-        }
-
         /// <summary>
         /// Gets the select list from a SortedDictionary of singers.
         /// </summary>
@@ -384,11 +297,6 @@ namespace VodManageSystem.Models.Dao
                 {
                     int sing_id = singer.Id;
                     singersTempList = totalSingers.Where(x => (x.Id == sing_id) );
-                }
-                else if (orderByParam.Equals("SingNo", StringComparison.OrdinalIgnoreCase))
-                {
-                    string sing_no = (singer.SingNo ?? "").Trim();
-                    singersTempList = totalSingers.Where(x => (x.SingNo ?? "").Trim().StartsWith(sing_no));
                 }
                 else if (orderByParam.Equals("SingNa", StringComparison.OrdinalIgnoreCase))
                 {
@@ -471,8 +379,7 @@ namespace VodManageSystem.Models.Dao
         /// <param name="id">the id of the singer.</param>
         public async Task<Singer?> FindOneSingerById(int id)
         {
-            Singer? singer = await _context.Singer.Include(x=>x.Singarea)
-                            .Where(x=>x.Id == id).SingleOrDefaultAsync();
+            Singer? singer = await _context.Singer.Where(x=>x.Id == id).SingleOrDefaultAsync();
 
             return singer;
         }
@@ -499,7 +406,6 @@ namespace VodManageSystem.Models.Dao
                 result = validCode;
                 return result;
             }
-            singer.SingNo = (singer.SingNo ?? "").Trim();
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -542,7 +448,6 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.SingerIsNull;
                 return result;
             }
-            singer.SingNo = (singer.SingNo ?? "").Trim();
             Singer? orgSinger = await FindOneSingerById(id);
             if (orgSinger == null)
             {

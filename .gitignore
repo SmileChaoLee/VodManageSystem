@@ -4,3 +4,6 @@
 
 /git_push.bat
 .vscode/settings.json
+VodManageSystem.Tests/
+VodManageSystem/bin/
+VodManageSystem/obj/

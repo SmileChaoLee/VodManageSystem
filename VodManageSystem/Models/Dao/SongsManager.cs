@@ -57,8 +57,7 @@ namespace VodManageSystem.Models.Dao
                 Singer? sing1 = await _context.Singer.Where(x => x.Id == song.Singer1Id).SingleOrDefaultAsync();
                 if (sing1 == null)
                 {
-                    // no Singer.SingNo for singer1 found
-                    return ErrorCodeModel.Singer1NoNotFound;
+                    return ErrorCodeModel.Singer1DoesNotExist;
                 }
                 song.Singer1Id = sing1.Id;
             }
@@ -72,32 +71,14 @@ namespace VodManageSystem.Models.Dao
                 Singer? sing2 = await _context.Singer.Where(x => x.Id == song.Singer2Id).SingleOrDefaultAsync();
                 if (sing2 == null)
                 {
-                    // song.Singer2Id not specified
                     return ErrorCodeModel.Singer2IdIsNotSpecified;                
                 }
                 song.Singer2Id = sing2.Id;
             }
             else
             {
-                // no Singer.SingNo for singer2 found
-                return ErrorCodeModel.Singer2NoNotFound;
+                return ErrorCodeModel.Singer2DoesNotExist;
             }
-            /*  not for local KTV anymore
-            if (song.VodYn == "Y")
-            {
-                // must have VodNo and Pathname
-                if (string.IsNullOrEmpty(song.VodNo))
-                {
-                    // Vod No. is empty
-                    return ErrorCodeModel.VodNoOfSongIsEmpty;                    
-                }
-                if (string.IsNullOrEmpty(song.Pathname))
-                {
-                    // Path name is empty
-                    return ErrorCodeModel.PathnameOfVodNoIsEmpty;                    
-                }
-            }
-            */
             if (song.SNumWord <= 0)
             {
                 // number of words cannot be less than 0 or equal to 0

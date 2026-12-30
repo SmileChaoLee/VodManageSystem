@@ -5,7 +5,7 @@
 @model IEnumerable<VodManageSystem.Models.DataModels.Singer>
 
 @{
-    StateOfRequest singerState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.SingerState as string, new StateOfRequest("SingNo"));
+    StateOfRequest singerState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(ViewBag.SingerState as string, new StateOfRequest("SingNa"));
     DateTime endTime = DateTime.Now;
     double diff = ( (TimeSpan)(endTime - singerState.StartTime) ).TotalMilliseconds;
     ViewData["Title"] = "Singers Management ---- elapsed time = " + diff;
@@ -16,7 +16,7 @@
     <script type="text/javascript">
 
         // use jQuery
-        function toSubmit(action, sId, sNo) {
+        function toSubmit(action, sId) {
             var form = '#bodyForm';
             if ( ($(form).length) && (action !== undefined) ) {
                 // if form with id="bodyForm" exist. jQuery the length is greater than 0.
@@ -24,7 +24,6 @@
                     if ((sId !== undefined) && (sId !== 0) ) {
                         var singer_state = getSingerStateValue();
                         singer_state.OrgId = sId;
-                        singer_state.OrgSingNo = sNo;
                         $('input[name="singer_state"]').val(JSON.stringify(singer_state));
                     } else {
                         // Edit, Delete, Details
@@ -80,7 +79,6 @@
 
             var singer_state = getSingerStateValue();
             singer_state.OrgId = trData[0];      // reset the oringinal id of singer
-            singer_state.OrgSingNo = trData[1];  // reset the original sing_no
             // reset the value of singer_state
             $('input[name="singer_state"]').val(JSON.stringify(singer_state));
         })
@@ -106,7 +104,8 @@
         <button class="aboveTable" onclick="return toSubmit('/Singers/FirstPage');">First Page</button>&nbsp;
         <button class="aboveTable" onclick="return toSubmit('/Singers/LastPage');">Last Page</button>&nbsp; 
         <button class="aboveTable" onclick="return toSubmit('/Singers/PreviousPage');">Previous Page</button>&nbsp;
-        <button class="aboveTable" onclick="return toSubmit('/Singers/NextPage');">Next Page</button>
+        <button class="aboveTable" onclick="return toSubmit('/Singers/NextPage');">Next Page</button>&nbsp;
+        <button class="crud" style="background-color:orange;" onclick="return toSubmit('/Singers/Add');">Add</button>
     </p>
     <table style="margin-top:10px;"> <!-- class="table" -->
         <thead>
@@ -115,16 +114,7 @@
                     @Html.DisplayNameFor(model => model.Id)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(model => model.SingNo)
-                </th>
-                <th>
                     @Html.DisplayNameFor(model => model.SingNa)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.NumFw)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.NumPw)
                 </th>
                 <th>
                     @Html.DisplayNameFor(model => model.Sex)
@@ -136,15 +126,7 @@
                     @Html.DisplayNameFor(model => model.Hot)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(model => model.Singarea.AreaNa)
-                </th>
-                <th>
                     @Html.DisplayNameFor(model => model.PicFile)
-                </th>
-                <th/>
-                <th/>
-                <th style="text-align:center;">
-                    <button class="crud" style="background-color:orange;" onclick="return toSubmit('/Singers/Add');">Add</button>&nbsp;
                 </th>
             </tr>
         </thead>
@@ -162,24 +144,8 @@
                     @Html.DisplayFor(modelItem => item.Id)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.SingNo)
-                </td>
-                <td>
                     @Html.DisplayFor(modelItem => item.SingNa)
                 </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.NumFw)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.NumPw)
-                </td>
-                
-                @*
-                <td>
-                    @Html.DisplayFor(modelItem => item.Sex)
-                </td>
-                *@
-                
                 @{
                     if (item.Sex == "1")
                     {
@@ -197,22 +163,19 @@
                     @Html.DisplayFor(modelItem => item.Hot)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Singarea.AreaNa)
-                </td>
-                <td>
                     @Html.DisplayFor(modelItem => item.PicFile)
                 </td>
 
                 <td style="text-align:center;width:100px;">
-                    <button class="crud" onclick="return toSubmit('/Singers/Edit','@item.Id','@item.SingNo');">Edit</button>
+                    <button class="crud" onclick="return toSubmit('/Singers/Edit','@item.Id');">Edit</button>
                 </td>
 
                 <td style="text-align:center;width:100px;">
-                    <button class="crud" onclick="toSubmit('/Singers/Details','@item.Id','@item.SingNo')">Details</button>
+                    <button class="crud" onclick="toSubmit('/Singers/Details','@item.Id')">Details</button>
                 </td>
 
                 <td style="text-align:center;width:100px;">
-                    <button class="crud" onclick="return toSubmit('/Singers/Delete','@item.Id','@item.SingNo');">Delete</button>
+                    <button class="crud" onclick="return toSubmit('/Singers/Delete','@item.Id');">Delete</button>
                 </td>
 
             </tr>
@@ -222,7 +185,6 @@
     
     <p style="margin-top:10px;">
         <label style="color:brown; font-size:18px;">Order By:</label>
-        <button class="underTable" onclick="return orderBySubmit('SingNo');"     >Singer No.</button>&nbsp;
         <button class="underTable" onclick="return orderBySubmit('SingNa');"     >Singer Name</button>&nbsp;
 	</p>
     

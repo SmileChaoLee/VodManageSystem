@@ -24,7 +24,6 @@ namespace VodManageSystem.Models.DataModels
         public virtual DbSet<Kkk2> Kkk2 { get; set; }
         public virtual DbSet<Language> Language { get; set; }
         public virtual DbSet<Phonetic> Phonetic { get; set; }
-        public virtual DbSet<Singarea> Singarea { get; set; }
         public virtual DbSet<Singer> Singer { get; set; }
         public virtual DbSet<Song> Song { get; set; }
         public virtual DbSet<User> User { get; set; }
@@ -308,46 +307,12 @@ namespace VodManageSystem.Models.DataModels
                     .HasMaxLength(16);
             });
 
-            modelBuilder.Entity<Singarea>(entity =>
-            {
-                entity.ToTable("singarea");
-
-                entity.HasIndex(e => e.AreaNo)
-                    .HasDatabaseName("area_no_INDEX");
-
-                entity.Property(e => e.Id)
-                    .HasColumnName("id")
-                    .HasColumnType("int(11)");
-
-                entity.Property(e => e.AreaEn)
-                    .HasColumnName("area_en")
-                    .HasMaxLength(28);
-
-                entity.Property(e => e.AreaNa)
-                    .HasColumnName("area_na")
-                    .HasMaxLength(14);
-
-                entity.Property(e => e.AreaNo)
-                    .HasColumnName("area_no")
-                    .HasMaxLength(2);
-            });
-
             modelBuilder.Entity<Singer>(entity =>
             {
-                entity.ToTable("singer");
-
-                entity.HasIndex(e => e.AreaId)
-                    .HasDatabaseName("SingerAreaFKey_idx");
-
-                entity.HasIndex(e => e.SingNo)
-                    .HasDatabaseName("sing_no_INDEX");                       
+                entity.ToTable("singer");                    
 
                 entity.Property(e => e.Id)
                     .HasColumnName("id")
-                    .HasColumnType("int(11)");
-
-                entity.Property(e => e.AreaId)
-                    .HasColumnName("area_id")
                     .HasColumnType("int(11)");
 
                 entity.Property(e => e.Chor)
@@ -356,12 +321,6 @@ namespace VodManageSystem.Models.DataModels
 
                 entity.Property(e => e.Hot)
                     .HasColumnName("hot")
-                    .HasMaxLength(1);
-
-                entity.Property(e => e.NumFw).HasColumnName("num_fw");
-
-                entity.Property(e => e.NumPw)
-                    .HasColumnName("num_pw")
                     .HasMaxLength(1);
 
                 entity.Property(e => e.PicFile)
@@ -375,16 +334,6 @@ namespace VodManageSystem.Models.DataModels
                 entity.Property(e => e.SingNa)
                     .HasColumnName("sing_na")
                     .HasMaxLength(30);
-
-                entity.Property(e => e.SingNo)
-                    .HasColumnName("sing_no")
-                    .HasMaxLength(5);
-
-                entity.HasOne(d => d.Singarea)
-                    .WithMany(p => p.Singers)
-                    .HasForeignKey(d => d.AreaId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("SingerArea");
             });
 
             modelBuilder.Entity<Song>(entity =>

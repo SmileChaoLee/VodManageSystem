@@ -17,14 +17,12 @@ namespace VodManageSystem.Api.Controllers
     {
         private readonly KtvSystemDBContext _context;
         private readonly SingersManager _singersManager;
-        private readonly SingareasManager _singareasManager;
         private readonly SongsManager _songsManager;
 
-        public SingersController(KtvSystemDBContext context, SingersManager singersManager, SingareasManager singareasManager, SongsManager songsManager)
+        public SingersController(KtvSystemDBContext context, SingersManager singersManager, SongsManager songsManager)
         {
             _context = context;
             _singersManager = singersManager;
-            _singareasManager = singareasManager;
             _songsManager = songsManager;
         }
 
@@ -34,7 +32,7 @@ namespace VodManageSystem.Api.Controllers
         {
             Console.WriteLine("Get all singers.");
 
-            StateOfRequest mState = new("SingNo");
+            StateOfRequest mState = new("SingNa");
 
             List<Singer> singers = _singersManager.GetAllSingers(mState);
 
@@ -62,10 +60,12 @@ namespace VodManageSystem.Api.Controllers
         public async Task<string> Get(int id)
         {
             // get one singer
-            Singer singer = await _singersManager.FindOneSingerById(id);
+            Singer? singer = await _singersManager.FindOneSingerById(id);
             JObject jObject = JsonUtil.ConvertSingerToJsonObject(singer);
-            JObject returnJSON = new JObject();
-            returnJSON.Add("singer", jObject);
+            JObject returnJSON = new()
+            {
+                { "singer", jObject }
+            };
 
             return returnJSON.ToString();
         }
@@ -110,43 +110,6 @@ namespace VodManageSystem.Api.Controllers
         public string Get(int pageSize, int pageNo, string orderBy) {
             Console.WriteLine("HttpGet[\"{pageSize}/{pageNo}/{orderBy}\")]");
             return Get(pageSize, pageNo, orderBy, "");
-
-            /*
-            // orderBy is either "SingNo" or "SingNa"
-            string orderByParam = orderBy.Trim();
-            if (string.IsNullOrEmpty(orderBy))
-            {
-                orderByParam = "";
-            }
-            else
-            {
-                orderByParam = orderBy.Trim();
-            }
-            StateOfRequest mState = new(orderByParam)
-            {
-                PageSize = pageSize,
-                CurrentPageNo = pageNo
-            };
-            List<Singer> singers = _singersManager.GetOnePageOfSingers(mState);
-
-            JObject jObjectForAll = new()
-            {
-                { "pageNo", mState.CurrentPageNo },
-                { "pageSize", mState.PageSize },
-                { "totalRecords", mState.TotalRecords },
-                { "totalPages", mState.TotalPages }
-            };
-            JObject jObject;
-            JArray jArray = [];
-            foreach (var singer in singers)
-            {
-                jObject = JsonUtil.ConvertSingerToJsonObject(singer);
-                jArray.Add(jObject);
-            }
-            jObjectForAll.Add("singers", jArray);
-
-            return jObjectForAll.ToString();
-            */
         }
 
         // GET api/values/10/1/orderBy
@@ -154,7 +117,7 @@ namespace VodManageSystem.Api.Controllers
         public string Get(int pageSize, int pageNo, string orderBy, string filter) {
             Console.WriteLine("HttpGet[\"{pageSize}/{pageNo}/{orderBy}/{filter}\")]");
 
-            // orderBy is either "SingNo" or "SingNa"
+            // orderBy is "SingNa"
 
             string orderByParam;
             if (string.IsNullOrEmpty(orderBy))

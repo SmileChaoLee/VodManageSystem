@@ -33,7 +33,6 @@
             <e p="KtvSystemDBContext.cs" t="Include" />
             <e p="Language.cs" t="Include" />
             <e p="Phonetic.cs" t="Include" />
-            <e p="Singarea.cs" t="Include" />
             <e p="Singer.cs" t="Include" />
             <e p="Song.cs" t="Include" />
             <e p="SongExtension.cs" t="Include" />

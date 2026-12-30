@@ -23,7 +23,6 @@
     <Folder Include="Models\Dao\" />
     <Folder Include="wwwroot\lib\propper\" />
     <Folder Include="Views\Languages\" />
-    <Folder Include="Views\Singareas\" />
     <Folder Include="Views\Singers\" />
     <Folder Include="Views\Playerscore\" />
     <Folder Include="Api\" />

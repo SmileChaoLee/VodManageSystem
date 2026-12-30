@@ -25,28 +25,9 @@
         // validattion
         $("#OneSingerForm").validate({
             rules: {
-                SingNo: {
-                    required: false,
-                    minlength: 0,
-                    maxlength: 5,
-                    pattern: "[0-9 ]{0,5}"
-                },
                 SingNa: {
                     required: true,
                     maxlength: 30
-                },
-                NumFw: {
-                    required: true,
-                    min: 0,
-                    max: 99,
-                    minlength: 1,
-                    maxlength: 2,
-                },
-                NumPw: {
-                    required: true,
-                    minlength: 1,
-                    maxlength: 1,
-                    pattern:"[A-Z]"
                 },
                 PicFile: {
                     minlength: 5,
@@ -56,28 +37,9 @@
             },
             
             messages: {
-                SingNo: {
-                    required: "Singer No. cannot be blank.",
-                    minlength: "At least 5 digits.",
-                    maxlength: "At most 5 digits.",
-                    pattern: "Singer No. cannot contain alphabet character."
-                },
                 SingNa: {
                     required: "Singer Name cannot be blank.",
                     maxlength: "The maximum string length is 30."
-                },
-                NumFw: {
-                    required: "Strokes for the singer is required.",
-                    min: "Minimum value is 0.",
-                    max: "Maximim value is 99.",
-                    minlength: "At least 1 digit.",
-                    maxlength: "At most 2 digits"
-                },
-                NumPw: {
-                    required: "Pinyin for the singer is required.",
-                    minlength: "At least 1 digit.",
-                    maxlength: "At most 1 alphabet.",
-                    pattern: "Only A-Z."
                 },
                 PicFile: {
                     minlength: "At least 5 characters.",

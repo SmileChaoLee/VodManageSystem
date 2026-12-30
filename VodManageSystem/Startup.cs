@@ -51,7 +51,6 @@ namespace VodManageSystem
                 options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
             services.AddScoped<LanguagesManager>();  // languages management service
-            services.AddScoped<SingareasManager>();  // singer areas management service
             services.AddScoped<SingersManager>();    // singers management service
             services.AddScoped<SongsManager>();      // songs management service
             services.AddScoped<InvalidVideoIdService>();
