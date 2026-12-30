@@ -94,16 +94,12 @@ namespace VodManageSystem.Models.Dao
 
             IQueryable<Language> totalLanguages = _context.Language;
 
-            IQueryable<Language> languages;
+            IQueryable<Language>? languages;
 
             string orderByParam = mState.OrderBy.Trim();
             if (orderByParam == "")
             {
                 languages = totalLanguages;
-            }
-            else if (orderByParam.Equals("LangNo", StringComparison.OrdinalIgnoreCase))
-            {
-                languages = totalLanguages.OrderBy(x => x.LangNo);
             }
             else if (orderByParam.Equals("LangNa", StringComparison.OrdinalIgnoreCase))
             {
@@ -131,7 +127,7 @@ namespace VodManageSystem.Models.Dao
             if (pageSize <= 0)
             {
                 Console.WriteLine("pageSize cannot be less than 0.");
-                return new List<Language>();
+                return [];
             }
 
             mState.CurrentPageNo = -100;  // represnt to get all languages
@@ -150,13 +146,13 @@ namespace VodManageSystem.Models.Dao
             if (pageSize <= 0)
             {
                 Console.WriteLine("pageSize cannot be less than 0.");
-                return new List<Language>();
+                return [];
             }
 
             IQueryable<Language>? totalLanguages = GetAllLanguagesIQueryable(mState);
             if (totalLanguages == null)
             {
-                return new List<Language>();
+                return [];
             }
 
             int[] returnNumbers = GetTotalRecordsAndPages(totalLanguages, pageSize);
@@ -262,11 +258,6 @@ namespace VodManageSystem.Models.Dao
                     int lang_id = language.Id;
                     languagesTempList = totalLanguages.Where(x => (x.Id == lang_id));
                 }
-                else if (orderByParam.Equals("LangNo", StringComparison.OrdinalIgnoreCase))
-                {
-                    string lang_no = (language.LangNo ?? "").Trim();
-                    languagesTempList = totalLanguages.Where(x => (x.LangNo ?? "").Trim().StartsWith(lang_no));
-                }
                 else if (orderByParam.Equals("LangNa", StringComparison.OrdinalIgnoreCase))
                 {
                     string lang_na = (language.LangNa ?? "").Trim();
@@ -302,24 +293,12 @@ namespace VodManageSystem.Models.Dao
                     languageWithIndex = totalLanguages.LastOrDefault();
                     if (languageWithIndex == null) {
                         // return empty list
-                        return new List<Language>();
+                        return [];
                     }
                 }
             }
 
             language.CopyFrom(languageWithIndex);
-
-            // find the row number of languageWithIndex            
-            /*
-            foreach (var languageVar in totalLanguages)
-            {
-                ++tempCount;    // first row number is 1
-                if (languageVar.Id == languageWithIndex.Id)
-                {
-                    break;
-                }
-            }
-            */
             // Get the ID we are looking for
             int targetId = languageWithIndex.Id; 
             // Count all languages that appear before the one with the target ID
@@ -356,25 +335,13 @@ namespace VodManageSystem.Models.Dao
         }
 
         /// <summary>
-        /// Finds the one language by language no.
-        /// </summary>
-        /// <returns>The one language by language no.</returns>
-        /// <param name="lang_no">Language no.</param>
-        public async Task<Language> FindOneLanguageByLangNo(string lang_no)
-        {
-            Language language = await _context.Language.Where(x=>x.LangNo == lang_no).SingleOrDefaultAsync();
-
-            return language;
-        }
-
-        /// <summary>
         /// Finds the one language by identifier.
         /// </summary>
         /// <returns>The one language by identifier (Language.Id).</returns>
         /// <param name="id">the id of the language.</param>
-        public async Task<Language> FindOneLanguageById(int id)
+        public async Task<Language?> FindOneLanguageById(int id)
         {
-            Language language = await _context.Language.Where(x=>x.Id == id).SingleOrDefaultAsync();
+            Language? language = await _context.Language.Where(x=>x.Id == id).SingleOrDefaultAsync();
 
             return language;
         }
@@ -393,7 +360,6 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.LanguageIsNull;
                 return result;
             }
-            language.LangNo = (language.LangNo ?? "").Trim();
             using (var dbTransaction = _context.Database.BeginTransaction())
             {
                 try
@@ -436,7 +402,6 @@ namespace VodManageSystem.Models.Dao
                 result = ErrorCodeModel.LanguageIsNull;
                 return result;
             }
-            language.LangNo = (language.LangNo ?? "").Trim();
             Language? orgLanguage = await FindOneLanguageById(id);
             if (orgLanguage == null)
             {
@@ -451,60 +416,9 @@ namespace VodManageSystem.Models.Dao
                 // check if entry state changed
                 if ( (_context.Entry(orgLanguage).State) == EntityState.Modified)
                 {
-                    using (var dbTransaction = _context.Database.BeginTransaction())
-                    {
-                        try
-                        {
-                            await _context.SaveChangesAsync();
-                            dbTransaction.Commit();
-                            result = ErrorCodeModel.Succeeded; // succeeded to update
-                        }
-                        catch (DbUpdateException ex)
-                        {
-                            string msg = ex.ToString();
-                            Console.WriteLine("Failed to update language table: \n" + msg);
-                            dbTransaction.Rollback();
-                            result = ErrorCodeModel.DatabaseError;
-                        }
-                    }
-                }
-                else
-                {
-                    result = ErrorCodeModel.LanguageNotChanged; // no changed
-                }
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Deletes the one language by language no.
-        /// </summary>
-        /// <returns>Return the error code.</returns>
-        /// <param name="lang_no">Language no.</param>
-        public async Task<int> DeleteOneLanguageByLangNo(string lang_no)
-        {
-            int result = ErrorCodeModel.ErrorBecauseBugs;
-            if (string.IsNullOrEmpty(lang_no))
-            {
-                // its a bug, the original language no is empty
-                result = ErrorCodeModel.OriginalLanguageNoIsEmpty;
-                return result;
-            }
-
-            Language? orgLanguage = await FindOneLanguageByLangNo(lang_no);
-            if (orgLanguage == null)
-            {
-                // the original language does not exist any more
-                result = ErrorCodeModel.OriginalLanguageNotExist;
-            }
-            else
-            {
-                using (var dbTransaction = _context.Database.BeginTransaction())
-                {
+                    using var dbTransaction = _context.Database.BeginTransaction();
                     try
                     {
-                        _context.Language.Remove(orgLanguage);
                         await _context.SaveChangesAsync();
                         dbTransaction.Commit();
                         result = ErrorCodeModel.Succeeded; // succeeded to update
@@ -512,10 +426,14 @@ namespace VodManageSystem.Models.Dao
                     catch (DbUpdateException ex)
                     {
                         string msg = ex.ToString();
-                        Console.WriteLine("Failed to delete one language. Please see log file.\n" + msg);
+                        Console.WriteLine("Failed to update language table: \n" + msg);
                         dbTransaction.Rollback();
                         result = ErrorCodeModel.DatabaseError;
                     }
+                }
+                else
+                {
+                    result = ErrorCodeModel.LanguageNotChanged; // no changed
                 }
             }
 
@@ -545,22 +463,20 @@ namespace VodManageSystem.Models.Dao
             }
             else
             {
-                using (var dbTransaction = _context.Database.BeginTransaction())
+                using var dbTransaction = _context.Database.BeginTransaction();
+                try
                 {
-                    try
-                    {
-                        _context.Language.Remove(orgLanguage);
-                        await _context.SaveChangesAsync();
-                        dbTransaction.Commit();
-                        result = ErrorCodeModel.Succeeded; // succeeded to update
-                    }
-                    catch (DbUpdateException ex)
-                    {
-                        string msg = ex.ToString();
-                        Console.WriteLine("Failed to delete one language. Please see log file.\n" + msg);
-                        dbTransaction.Rollback();
-                        result = ErrorCodeModel.DatabaseError;
-                    }
+                    _context.Language.Remove(orgLanguage);
+                    await _context.SaveChangesAsync();
+                    dbTransaction.Commit();
+                    result = ErrorCodeModel.Succeeded; // succeeded to update
+                }
+                catch (DbUpdateException ex)
+                {
+                    string msg = ex.ToString();
+                    Console.WriteLine("Failed to delete one language. Please see log file.\n" + msg);
+                    dbTransaction.Rollback();
+                    result = ErrorCodeModel.DatabaseError;
                 }
             }
 

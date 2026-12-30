@@ -232,7 +232,7 @@ namespace VodManageSystem.Models.Dao
             else if (orderByParam.Equals("LangSongNa", StringComparison.OrdinalIgnoreCase))
             {
                 songs = totalSongs.OrderBy(x => x.Language == null)
-                                  .ThenBy(x => (x.Language != null ? x.Language.LangNo : "") + x.SongNa).ThenBy(x => x.SongNo);
+                                  .ThenBy(x => (x.Language != null ? x.Language.LangNa : "") + x.SongNa).ThenBy(x => x.SongNo);
             }
             else if (orderByParam.Equals("Singer1Na", StringComparison.OrdinalIgnoreCase))
             {
@@ -948,14 +948,8 @@ namespace VodManageSystem.Models.Dao
                 }
                 else if (condition.Equals("LangSongNa", StringComparison.OrdinalIgnoreCase))
                 {
-                    string lang_no = song.Language?.LangNo ?? "";
-                    if (string.IsNullOrEmpty(lang_no) )
-                    {
-                        lang_no = _context.Language.FirstOrDefault()?.LangNo ?? "";
-                    }
                     string song_na = (song.SongNa ?? "").Trim();
                     songsTempList = totalSongs.Where(x => (x.Language != null)
-                         && ((x.Language.LangNo ?? "") == lang_no)
                          && (x.SongNa ?? "").Trim().StartsWith(song_na));
                 }
                 else if (condition.Equals("Singer1Na", StringComparison.OrdinalIgnoreCase))

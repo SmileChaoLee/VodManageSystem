@@ -35,7 +35,7 @@ namespace VodManageSystem.Api.Controllers
         public string Get()
         {
             // get all languages
-            StateOfRequest mState = new("LangNo");
+            StateOfRequest mState = new("LangNa");
             List<Language> languages = _languagesManager.GetAllLanguages(mState);
 
             // Convert List<Language> to JSON array
@@ -63,7 +63,7 @@ namespace VodManageSystem.Api.Controllers
         public async Task<string> Get(int id)
         {
             // get one language
-            Language language = await _languagesManager.FindOneLanguageById(id);
+            Language? language = await _languagesManager.FindOneLanguageById(id);
             JObject jObject = JsonUtil.ConvertLanguageToJsonObject(language);
 
             JObject returnJSON = new()

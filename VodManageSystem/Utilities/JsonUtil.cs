@@ -99,7 +99,6 @@ namespace VodManageSystem.Utilities
             jObject.Add("languageId", song.LanguageId);
             if (song.Language != null)
             {
-                jObject.Add("languageNo", song.Language.LangNo);
                 jObject.Add("languageNa", song.Language.LangNa);
             }
             else
@@ -144,9 +143,7 @@ namespace VodManageSystem.Utilities
             }
 
             jObject.Add("id", language.Id);
-            jObject.Add("langNo", language.LangNo);
             jObject.Add("langNa", language.LangNa);
-            jObject.Add("langEn", language.LangEn);
 
             return jObject;
         }

@@ -95,7 +95,8 @@
         <button class="aboveTable" onclick="return toSubmit('/Languages/FirstPage');">First Page</button>&nbsp;
         <button class="aboveTable" onclick="return toSubmit('/Languages/LastPage');">Last Page</button>&nbsp; 
         <button class="aboveTable" onclick="return toSubmit('/Languages/PreviousPage');">Previous Page</button>&nbsp;
-        <button class="aboveTable" onclick="return toSubmit('/Languages/NextPage');">Next Page</button>
+        <button class="aboveTable" onclick="return toSubmit('/Languages/NextPage');">Next Page</button>&nbsp;
+        <button class="crud" style="background-color:orange;" onclick="return toSubmit('/Languages/Add');">Add</button>
     </p>
     <table style="margin-top:10px;"> <!-- class="table" -->
         <thead>
@@ -103,14 +104,7 @@
                 <th style="display:none;">
                     @Html.DisplayNameFor(model => model.Id)
                 </th>
-                <th>Language No.</th>
                 <th>Language Name</th>
-                <th>English Name of the Language</th>
-                <th/>
-                <th/>
-                <th style="text-align:center;">
-                    <button class="crud" style="background-color:orange;" onclick="return toSubmit('/Languages/Add');">Add</button>&nbsp;
-                </th>
             </tr>
         </thead>
         <tbody>
@@ -127,25 +121,19 @@
                         @Html.DisplayFor(modelItem => item.Id)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.LangNo)
-                    </td>
-                    <td>
                         @Html.DisplayFor(modelItem => item.LangNa)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.LangEn)
                     </td>
 
                     <td style="text-align:center;width:100px;">
-                        <button class="crud" onclick="return toSubmit('/Languages/Edit','@item.Id','@item.LangNo');">Edit</button>
+                        <button class="crud" onclick="return toSubmit('/Languages/Edit','@item.Id');">Edit</button>
                     </td>
 
                     <td style="text-align:center;width:100px">
-                        <button class="crud" onclick="toSubmit('/Languages/Details','@item.Id','@item.LangNo')">Details</button>
+                        <button class="crud" onclick="toSubmit('/Languages/Details','@item.Id')">Details</button>
                     </td>
 
                     <td style="text-align:center;width:100px;">
-                        <button class="crud" onclick="return toSubmit('/Languages/Delete','@item.Id','@item.LangNo');">Delete</button>
+                        <button class="crud" onclick="return toSubmit('/Languages/Delete','@item.Id');">Delete</button>
                     </td>
            
                 </tr>
@@ -155,7 +143,6 @@
     
     <p style="margin-top:10px;">
         <label style="color:brown; font-size:18px;">Order By:</label>
-        <button class="underTable" onclick="return orderBySubmit('LangNo');" >Language No.</button>&nbsp;
         <button class="underTable" onclick="return orderBySubmit('LangNa');" >Language Name</button>&nbsp;  
     </p>
     

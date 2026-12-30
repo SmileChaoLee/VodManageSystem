@@ -122,17 +122,8 @@ namespace VodManageSystem.Models
                 case LanguageIsNull:
                     errorMsg = "The object of Language was null.";
                     break;
-                case LanguageNoIsEmpty:
-                    errorMsg = "Language No. was empty or null.";
-                    break;
                 case LanguageIdIsSpecified:
                     errorMsg = "Language Id. was empty or null.";
-                    break;
-                case LanguageNoNotFound:
-                    errorMsg = "Language No. was found.";
-                    break;
-                case LanguageNoDuplicate:
-                    errorMsg = "Language No. was duplicate.";
                     break;
                 case OriginalLanguageNoIsEmpty:
                     errorMsg = "The original language no was empty or null.";

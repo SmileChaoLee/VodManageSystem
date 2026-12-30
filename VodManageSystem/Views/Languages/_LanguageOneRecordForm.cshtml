@@ -1,7 +1,6 @@
 
 @model VodManageSystem.Models.DataModels.Language
 
-@using System
 @using Microsoft.AspNetCore.Html
 
 <link rel="stylesheet" style="text/css" href="~/css/OneRecordStyle.css" />
@@ -16,24 +15,10 @@
             </td>
         </tr>
         <tr>
-            <td class="labelname">Language No.</td>
-            <td>
-                <input asp-for="LangNo" type="hidden" maxlength="2" readonly />
-                <span asp-validation-for="LangNo" class="text-danger" />
-            </td>
-        </tr>
-        <tr>
             <td class="labelname">Language Name</td>
             <td>
                 <input asp-for="LangNa" maxlength="32"/>
                 <span asp-validation-for="LangNa" class="text-danger"></span>
-            </td>
-        </tr>
-        <tr>
-            <td class="labelname">English Name of the Language</td>
-            <td>
-                <input asp-for="LangEn" maxlength="32"/>
-                <span asp-validation-for="LangEn" class="text-danger"></span>
             </td>
         </tr>
         <tr>

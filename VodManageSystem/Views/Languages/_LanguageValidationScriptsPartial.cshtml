@@ -23,35 +23,17 @@
         // validattion
         $("#OneLanguageForm").validate({
             rules: {
-                LangNo: {
-                    required: false,
-                    minlength: 0,
-                    maxlength: 2,
-                    pattern: "[0-9 ]{0,2}"
-                },
                 LangNa: {
                     required: true,
                     maxlength: 32
                 },
-                LangEn: {
-                    maxlength: 32
-                }
             },
             
             messages: {
-                LangNo: {
-                    required: "Language No. cannot be blank.",
-                    minlength: "At least 2 digits.",
-                    maxlength: "At most 2 digits.",
-                    pattern: "Language No. cannot contain alphabet character."
-                },
                 LangNa: {
                     required: "Language Name cannot be blank.",
                     maxlength: "The maximum string length is 32."
                 },
-                LangEn: {
-                    maxlength: "The maximum string length is 32."
-                }
             },
 
             submitHandler: function(form){

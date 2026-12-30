@@ -13,9 +13,7 @@ namespace VodManageSystem.Models.DataModels
         public void CopyColumnsFrom(Language language)
         {
             Id = language.Id;
-            LangNo = language.LangNo;
             LangNa = language.LangNa;
-            LangEn = language.LangEn;
         }
 
         /// <summary>

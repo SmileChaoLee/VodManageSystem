@@ -341,14 +341,9 @@ namespace VodManageSystem.Controllers
             }
             song_na = song_na.Trim();
 
-            string? lang_no = "";
             if (languageId >= 0)
             {
                 Language? language = await _languagesManager.FindOneLanguageById(languageId);
-                if (language != null)
-                {
-                    lang_no = language.LangNo ?? string.Empty;
-                }
             }
 
             if (string.IsNullOrEmpty(sing_na1))
@@ -391,11 +386,9 @@ namespace VodManageSystem.Controllers
                 SongNo = song_no,  // for order by "SongNo"
                 SongNa = song_na,  // for order by "SongNa"
                 VodNo = vod_no,    // for order by "VodNo"
-                Language = new Language() // for order by "LangNo" + "SongNa"
+                Language = new Language() // for order by "SongNa"
             }; // new object
-            song.Language.LangNo = lang_no;
             song.SongNa = song_na;
-
             song.Singer1 = new Singer
             {
                 SingNa = sing_na1

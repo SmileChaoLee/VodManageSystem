@@ -299,26 +299,15 @@ namespace VodManageSystem.Models.DataModels
 
             modelBuilder.Entity<Language>(entity =>
             {
-                entity.ToTable("language");
-
-                entity.HasIndex(e => e.LangNo)
-                    .HasDatabaseName("lang_no_INDEX");                    
+                entity.ToTable("language");                 
 
                 entity.Property(e => e.Id)
                     .HasColumnName("id")
                     .HasColumnType("int(11)");
 
-                entity.Property(e => e.LangEn)
-                    .HasColumnName("lang_en")
-                    .HasMaxLength(20);
-
                 entity.Property(e => e.LangNa)
                     .HasColumnName("lang_na")
                     .HasMaxLength(8);
-
-                entity.Property(e => e.LangNo)
-                    .HasColumnName("lang_no")
-                    .HasMaxLength(2);
             });
 
             modelBuilder.Entity<Phonetic>(entity =>

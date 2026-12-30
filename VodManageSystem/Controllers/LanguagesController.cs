@@ -29,7 +29,7 @@ namespace VodManageSystem.Controllers
             // new Index.cshtml
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View();
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
             // go to languages management main menu
             return RedirectToAction(nameof(LanguagesList), new { language_state = temp_state });    // (action, parameters)
@@ -41,7 +41,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             List<Language> languages = _languagesManager.GetOnePageOfLanguages(mState);
 
             ViewBag.LanguageState = JsonUtil.SetJsonStringFromObject(mState);
@@ -64,7 +64,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -98,7 +98,6 @@ namespace VodManageSystem.Controllers
             mState.OrderBy = searchType;
             Language language = new()
             {
-                LangNo = lang_no,  // for order by "LangNo"
                 LangNa = lang_na  // for order by "LangNa"
             }; // new object
 
@@ -125,7 +124,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.CurrentPageNo = 1;    // go to first page
             mState.StartTime = DateTime.Now;
 
@@ -139,7 +138,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             // mState.CurrentPageNo = Int32.MaxValue / mState.PageSize;  // default value for View
             mState.CurrentPageNo = -1;   // present last page
@@ -154,7 +153,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             mState.CurrentPageNo--;    // go to previous page
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -168,7 +167,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             mState.CurrentPageNo++;    // go to next page
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
@@ -182,7 +181,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             if ((mState.IsFirstAddRecord) || (mState.OrgId == 0))
             {
                 // the first id of this page became the selected original id
@@ -203,11 +202,11 @@ namespace VodManageSystem.Controllers
         // Adds a language to Language table
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Add(string submitbutton, string language_state, [Bind("Id", "LangNo, LangNa,LangEn")] Language language)
+        public async Task<IActionResult> Add(string submitbutton, string language_state, [Bind("Id", "LangNa")] Language language)
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -230,7 +229,6 @@ namespace VodManageSystem.Controllers
                 {
                     // succeeded to add the language
                     mState.OrgId = language.Id;
-                    mState.OrgNo = language.LangNo?? string.Empty;
                     mState.IsFirstAddRecord = false;
                     temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -256,7 +254,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
 
             int id = mState.OrgId;
             Language? language = await _languagesManager.FindOneLanguageById(id);
@@ -275,7 +273,6 @@ namespace VodManageSystem.Controllers
             else
             {
                 mState.OrgId = language.Id;
-                mState.OrgNo = language.LangNo?? string.Empty;
                 string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 ViewBag.LanguageState = temp_state;
@@ -286,11 +283,11 @@ namespace VodManageSystem.Controllers
         // POST: Language/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string submitbutton, string language_state, [Bind("Id", "LangNo, LangNa, LangEn")] Language language)
+        public async Task<IActionResult> Edit(string submitbutton, string language_state, [Bind("Id", "LangNa")] Language language)
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -335,7 +332,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             int id = mState.OrgId;
             Language? language = await _languagesManager.FindOneLanguageById(id);
 
@@ -353,7 +350,6 @@ namespace VodManageSystem.Controllers
             else
             {
                 mState.OrgId = id;
-                mState.OrgNo = language.LangNo?? string.Empty;
                 string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
                 ViewBag.LanguageState = temp_state;
@@ -364,11 +360,11 @@ namespace VodManageSystem.Controllers
         // POST: Language/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(string submitbutton, string language_state, [Bind("Id","LangNo, LangNa, LangEn")] Language language)
+        public async Task<IActionResult> DeleteConfirmed(string submitbutton, string language_state, [Bind("Id","LangNa")] Language language)
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
 
@@ -414,7 +410,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             Language? language = await _languagesManager.FindOneLanguageById(mState.OrgId);
 
             if (language == null)
@@ -431,7 +427,6 @@ namespace VodManageSystem.Controllers
             else
             {
                 mState.OrgId = language.Id;
-                mState.OrgNo = language.LangNo?? string.Empty;
                 string? temp_state = JsonUtil.SetJsonStringFromObject(mState);
                 ViewBag.LanguageState = temp_state;
 
@@ -445,7 +440,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             int orgId = mState.OrgId;
             List<Language> languagesTemp = _languagesManager.GetOnePageOfLanguages(mState);
@@ -461,7 +456,7 @@ namespace VodManageSystem.Controllers
         {
             if (!LoginUtil.CheckIfLoggedIn(HttpContext)) return View(nameof(Index));
 
-            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNo"));
+            StateOfRequest mState = JsonUtil.GetObjectFromJsonString<StateOfRequest>(language_state, new StateOfRequest("LangNa"));
             mState.StartTime = DateTime.Now;
             // Added on 2018-11-24
             // start from first page
